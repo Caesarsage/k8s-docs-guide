@@ -4,7 +4,7 @@ Who owns what from 9 Dec until after the release on Wed 16 Dec 2026. Written Wed
 Freeze (62/62 merged, 7 no docs needed, 0 open). The reusable version of these steps, without the
 v1.38 numbers, is [Release week & release day](../../guide/release-week.md).
 
-**Active:** @Caesarsage, @ChieloChi, @AnshumanTripathi. **Light tasks only:** @yashasvimisra2798, @whtssub.
+**Shadows:** @ChieloChi, @AnshumanTripathi, @yashasvimisra2798, @whtssub
 
 ## State on 9 Dec
 

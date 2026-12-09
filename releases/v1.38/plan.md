@@ -244,6 +244,7 @@ Post in [#sig-cluster-lifecycle](https://kubernetes.slack.com/messages/sig-clust
 ```
 Hi #sig-cluster-lifecycle :wave: v1.38 Release Docs team here. Can someone confirm that all kubeadm documentation (upgrade guides, installation docs, changes) is in place for the v1.38 release on Wednesday 16 December?
 
+cc: @Destiny Erhabor @subhasmita @Yashasvi Misra @anshuman @Chielo
 Thank you!
 ```
 
@@ -296,6 +297,8 @@ After @Caesarsage posts "integration merged" in the thread, open https://kuberne
 ## Channel updates
 
 Post in **#release-docs**, not only the private group:
+
+Every Slack message tags the team: put `cc: @Destiny Erhabor @subhasmita @Yashasvi Misra @anshuman @Chielo` on the line before "Thank you!".
 
 - **Wed 9:** rc.0 notes in review, rc.1 notes next, final notes + freeze dates
 - **Fri 11:** pre-release PRs open (sunset, `schedule.yaml`, patch fix), freeze time confirmed

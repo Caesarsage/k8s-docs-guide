@@ -119,6 +119,7 @@ Example: [#57050](https://github.com/kubernetes/website/pull/57050) (v1.37).
 ```
 Hi #sig-cluster-lifecycle :wave: v1.38 Release Docs team here. Can someone confirm that all kubeadm documentation (upgrade guides, installation docs, changes) is in place for the v1.38 release on Wednesday 16 December?
 
+cc: <the Release Docs team, by Slack handle>
 Thank you!
 ```
 
@@ -195,6 +196,9 @@ Don't start until the release is cut.
 ## Keep people informed
 
 Post progress in **#release-docs**, not only in the team's private group:
+
+Every Slack message, whoever posts it, tags the whole Release Docs team with a `cc:` line just
+before "Thank you!", so the team sees replies and anyone can follow up.
 
 | When | Post |
 |---|---|

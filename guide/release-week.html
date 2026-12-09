@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release week and release day · K8s Docs Guide</title>
+<link rel="stylesheet" href="../assets/site-nav.css">
+<script src="../assets/site.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #ffffff;
+    --surface-sunk: #f4f4f5;
+    --ink: #18181b;
+    --ink-soft: #52525b;
+    --ink-faint: #78787f;
+    --rule: #e0e0e4;
+    --rule-soft: #ededf0;
+    --accent: #2563c9;
+
+    --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --measure: 72ch;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #0f0f11;
+      --surface-sunk: #1e1e23;
+      --ink: #f2f2f4;
+      --ink-soft: #a6a6ae;
+      --ink-faint: #86868f;
+      --rule: #2c2c33;
+      --rule-soft: #232329;
+      --accent: #7ea8f5;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #0f0f11;
+    --surface-sunk: #1e1e23;
+    --ink: #f2f2f4;
+    --ink-soft: #a6a6ae;
+    --ink-faint: #86868f;
+    --rule: #2c2c33;
+    --rule-soft: #232329;
+    --accent: #7ea8f5;
+  }
+
+  * { box-sizing: border-box; }
+  img { max-width: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { max-width: 52rem; margin: 0 auto; padding: 0 1.5rem 6rem; }
+
+  /* ---------- masthead ---------- */
+
+  h2[id], h3[id] { scroll-margin-top: 4rem; }
+
+  .masthead { padding: 3.5rem 0 2rem; border-bottom: 2px solid var(--ink); margin-bottom: 2.5rem; }
+  .eyebrow {
+    font-family: var(--f-mono);
+    font-size: .7rem;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .masthead h1 {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -.025em;
+    margin: .7rem 0 0;
+    text-wrap: balance;
+  }
+
+  /* ---------- prose ---------- */
+
+  main > p, main > ul, main > ol, main > blockquote, main > .note { max-width: var(--measure); }
+  main p { margin: 0 0 .95rem; }
+  main ul, main ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+  main li { margin-bottom: .4rem; }
+  main li > ul { margin: .4rem 0 0; }
+
+  h2 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1.6rem;
+    line-height: 1.15;
+    letter-spacing: -.018em;
+    margin: 3rem 0 .85rem;
+    text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: -.005em;
+    margin: 2.2rem 0 .6rem;
+  }
+  h4 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: .98rem;
+    margin: 1.8rem 0 .5rem;
+  }
+  hr { border: 0; border-top: 1px solid var(--rule-soft); margin: 3rem 0 0; }
+  hr + h2 { margin-top: 2.5rem; }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .16em; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  strong { font-weight: 600; }
+
+  code, pre {
+    font-variant-ligatures: none;
+  }
+  code {
+    font-family: var(--f-mono);
+    font-size: .855em;
+    background: var(--surface-sunk);
+    padding: .08em .34em;
+    border-radius: 3px;
+  }
+  pre {
+    font-family: var(--f-mono);
+    font-size: .8rem;
+    line-height: 1.55;
+    background: var(--surface-sunk);
+    border: 1px solid var(--rule-soft);
+    border-radius: 5px;
+    padding: .9rem 1.1rem;
+    margin: 0 0 1.2rem;
+    overflow-x: auto;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  pre.mermaid { background: none; border: 0; padding: 0; text-align: center; }
+
+  blockquote {
+    background: var(--surface-sunk);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 1rem 1.2rem;
+    margin: 0 0 1.3rem;
+    font-size: .96rem;
+  }
+  blockquote > :last-child { margin-bottom: 0; }
+
+  ul.task-list { list-style: none; padding-left: .2rem; }
+  ul.task-list input { margin: 0 .5rem 0 0; }
+
+  /* ---------- tables ---------- */
+
+  .scroll { overflow-x: auto; margin: 0 0 1.4rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--f-display);
+    font-size: .855rem;
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    font-size: .66rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding: 0 1rem .5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  td {
+    padding: .6rem 1rem .6rem 0;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+  }
+  td:last-child, th:last-child { padding-right: 0; }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--ink);
+    font-family: var(--f-mono);
+    font-size: .74rem;
+    color: var(--ink-faint);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.5rem;
+  }
+
+  @media print {
+    footer { display: none; }
+    pre { white-space: pre-wrap; }
+  }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site">
+  <div class="nav-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">⎈</span><span>K8s Docs Guide</span></a>
+    <ul class="nav-menus">
+      <li>
+        <details class="menu">
+          <summary>Guide</summary>
+          <ul class="panel">
+            <li><a href="../guide/release-notes-walkthrough.html"><strong>Release notes: step by step</strong><span>Run krel from install to PR</span></a></li>
+            <li><a href="../guide/release-notes.html"><strong>Release notes: how it works</strong><span>Maps, pipeline and labs</span></a></li>
+            <li><a href="../guide/reference-docs.html"><strong>Reference docs</strong><span>API, components, kubectl, kubeadm, config</span></a></li>
+            <li><a href="../guide/release-week.html"><strong>Release week &amp; day</strong><span>Freeze, release day and after</span></a></li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details class="menu">
+          <summary>v1.38</summary>
+          <ul class="panel">
+            <li><a href="../releases/v1.38/"><strong>Onboarding</strong><span>Team, timeline and how we work</span></a></li>
+            <li><a href="../releases/v1.38/slides.html"><strong>Slides</strong><span>The onboarding call deck</span></a></li>
+            <li><a href="../releases/v1.38/plan.html"><strong>Release-week plan</strong><span>Who owns what, 9–16 Dec</span></a></li>
+          </ul>
+        </details>
+      </li>
+    </ul>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+      <span class="icon-moon" aria-hidden="true">☾</span><span class="icon-sun" aria-hidden="true">☀</span>
+    </button>
+  </div>
+</nav>
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">Guide</div>
+    <h1>Release week and release day</h1>
+  </header>
+
+  <main>
+<p>Everything the Docs subteam does from the week before the release
+until the day after, as reusable steps. The <a
+href="https://github.com/kubernetes/sig-release/blob/master/release-team/role-handbooks/docs/Release-Timeline.md">Docs
+handbook</a> is the source of truth; this page adds the details and the
+traps that past cycles hit.</p>
+<p>On this page, <strong>N</strong> is the release being shipped (for
+example 1.38) and <strong>N-1</strong> is the release currently on
+<code>kubernetes.io</code> (1.37). For a worked example with every
+number filled in, see the <a href="../releases/v1.38/plan.html">v1.38
+release-week plan</a>.</p>
+<h2 id="the-week-at-a-glance">The week at a glance</h2>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R−7 days (rc.1)</td>
+<td>Final release notes in review; open every release-day PR, on
+hold</td>
+</tr>
+<tr>
+<td>R−2 (Mon, AoE)</td>
+<td><strong>Final release notes merged.</strong> Later than this and
+<code>k/k</code> ships a stale CHANGELOG</td>
+</tr>
+<tr>
+<td>R−1 (day before)</td>
+<td>Write access, <strong>website freeze</strong>,
+<code>release-N-1</code> branch, Netlify, final branch syncs</td>
+</tr>
+<tr>
+<td>R (release day)</td>
+<td>Integration merge, site check, release blog, unfreeze, close
+milestone (~4 hours)</td>
+</tr>
+<tr>
+<td>R+1 onwards</td>
+<td><code>dev-N+1</code>, clean-up, <strong>reference docs</strong>,
+retro</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Get the <strong>exact release cut time</strong> from the Branch
+Manager early. The freeze is 24 hours before it, and every release-day
+step waits for it.</p>
+<h2 id="before-the-release">Before the release</h2>
+<h3 id="final-release-notes-lead">Final release notes (lead)</h3>
+<p>Covered in <a href="release-notes-walkthrough.html">Release notes:
+step by step</a> and <a href="release-notes.html">how it works</a>. The
+final PR needs SIG review: post the handbook template in
+<code>#chairs-and-techleads</code>, and have <code>lgtm</code> +
+<code>approved</code> at least a day before it must merge.</p>
+<h3 id="the-four-hugotoml-sunset-prs">The four <code>hugo.toml</code>
+sunset PRs</h3>
+<p>Each archived docs site (<code>v1-xx.docs.kubernetes.io</code>)
+builds from its own <code>release-1.xx</code> branch with its own
+<code>hugo.toml</code>. When N ships, the archives for <strong>N-1, N-2,
+N-3 and N-4</strong> must say "vN is latest" and list the new version
+set. One PR per branch, all <strong>on hold until release
+day</strong>.</p>
+<p>In every one of the four:</p>
+<ul>
+<li><code>latest = "vN"</code></li>
+<li><code>githubbranch</code> under <code>version</code> → that branch's
+latest patch tag</li>
+<li>The <code>[[params.versions]]</code> list becomes: vN
+(<code>githubbranch = "vN.0"</code>, <code>docsbranch = "main"</code>,
+<code>url = "https://kubernetes.io"</code>), then N-1 to N-4 with their
+latest patch and their <strong>versioned URL</strong>
+(<code>https://v1-xx.docs.kubernetes.io</code>). N-5 drops off.</li>
+</ul>
+<p>The N-1 PR has extra changes, because its branch doesn't exist yet
+and <code>main</code> still looks like the live site:</p>
+<ul>
+<li><code>baseURL = "https://v1-&lt;N-1&gt;.docs.kubernetes.io/"</code></li>
+<li><code>githubbranch</code> = latest N-1 patch,
+<code>docsbranch = "release-1.&lt;N-1&gt;"</code>,
+<code>deprecated = true</code></li>
+<li>Open it against <code>main</code>, then retarget it to
+<code>release-1.&lt;N-1&gt;</code> once that branch is created (R−1).
+Opening it on release day directly against the new branch also
+works.</li>
+</ul>
+<p>Find the latest patch tags:</p>
+<pre class="shell"><code>gh api repos/kubernetes/kubernetes/git/matching-refs/tags/v1.37. --jq &#39;.[].ref&#39;</code></pre>
+<p>Description, as past cycles used it:</p>
+<pre><code>This PR updates the hugo.toml for v1.36 ahead of the v1.38 release.
+
+/hold for v1.38 release day</code></pre>
+<blockquote>
+<p><strong>Trap from v1.37:</strong> the newly archived entry kept
+<code>url = "https://kubernetes.io"</code> (<a
+href="https://github.com/kubernetes/website/pull/57188">#57188</a>).
+Always use the versioned URL for anything that isn't vN.</p>
+</blockquote>
+<h3 id="patch-versions-on-dev-n">Patch versions on
+<code>dev-N</code></h3>
+<p>The integration PR carries <code>dev-N</code>'s own
+<code>hugo.toml</code>. Its version list is usually right, but the patch
+numbers go stale during the cycle. One small PR to <code>dev-N</code>
+that updates only the <code>githubbranch</code> values in
+<code>[[params.versions]]</code>.</p>
+<blockquote>
+<p><strong>Trap from v1.37:</strong> this PR was opened and closed
+without being redone (<a
+href="https://github.com/kubernetes/website/pull/57055">#57055</a>), so
+the live dropdown kept pointing at old patches.</p>
+</blockquote>
+<h3 id="scheduleyaml"><code>schedule.yaml</code></h3>
+<p>Adds vN to <a
+href="https://kubernetes.io/releases/">kubernetes.io/releases</a>. File:
+<code>data/releases/schedule.yaml</code>, PR to <code>dev-N</code>,
+merged on release day.</p>
+<ol type="1">
+<li>Sync <code>main</code> into <code>dev-N</code> first. Release
+Managers update this file on <code>main</code> after every patch
+release, so an old base conflicts.</li>
+<li>Write the entry by hand. <code>schedule-builder</code> (named in the
+file header) doesn't add a new release.</li>
+<li>Add it as the <strong>first</strong> entry under
+<code>schedules:</code>:</li>
+</ol>
+<pre class="yaml"><code>- endOfLifeDate: &quot;2028-02-28&quot;
+  maintenanceModeStartDate: &quot;2027-12-28&quot;
+  next:
+    cherryPickDeadline: &quot;2027-01-08&quot;
+    release: 1.38.1
+    targetDate: &quot;2027-01-12&quot;
+  release: &quot;1.38&quot;
+  releaseDate: &quot;2026-12-16&quot;</code></pre>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>targetDate</code></td>
+<td>Patch releases land on the <strong>2nd Tuesday</strong> of the month
+(the handbook says Wednesday; the file says Tuesday)</td>
+</tr>
+<tr>
+<td><code>cherryPickDeadline</code></td>
+<td>The Friday before <code>targetDate</code></td>
+</tr>
+<tr>
+<td><code>endOfLifeDate</code></td>
+<td>The 28th, 14 months after the release month</td>
+</tr>
+<tr>
+<td><code>maintenanceModeStartDate</code></td>
+<td>2 months before EOL</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol start="4" type="1">
+<li>Tag <code>@kubernetes/release-managers</code> to confirm the dates.
+A Release Manager <code>/lgtm</code> is required, and holiday months
+often move.</li>
+</ol>
+<p>Example: <a
+href="https://github.com/kubernetes/website/pull/57050">#57050</a>
+(v1.37).</p>
+<h3 id="messages-to-send">Messages to send</h3>
+<p><strong>kubeadm</strong>, in <a
+href="https://kubernetes.slack.com/messages/sig-cluster-lifecycle/">#sig-cluster-lifecycle</a>:</p>
+<pre><code>Hi #sig-cluster-lifecycle :wave: v1.38 Release Docs team here. Can someone confirm that all kubeadm documentation (upgrade guides, installation docs, changes) is in place for the v1.38 release on Wednesday 16 December?
+
+Thank you!</code></pre>
+<p><strong>Localization teams</strong>, on the localization discussion
+opened at the start of the cycle:</p>
+<pre><code>Hello localization team leads! :wave:
+
+No action needed from you, but a heads-up: the kubernetes/website repo will be frozen from Tuesday 15 December for the v1.38 release on Wednesday 16 December. Branches main and dev-1.38 are up to date.
+
+Let me know if I can help with anything. Thanks!</code></pre>
+<p><strong>SIG Docs</strong>, in <code>#sig-docs</code>: ask for a
+release-day point of contact (a chair who can create the release branch,
+set up Netlify and help publish the blog).</p>
+<h3 id="clear-the-milestone">Clear the milestone</h3>
+<p>List what's still open and decide what moves out. Blogs target
+<code>main</code> and don't count.</p>
+<pre class="shell"><code>gh pr list -R kubernetes/website --search &#39;milestone:1.38&#39; --state open
+gh pr list -R kubernetes/website --base dev-1.38 --state open</code></pre>
+<h2 id="the-day-before-r1">The day before (R−1)</h2>
+<p>Order matters.</p>
+<ol type="1">
+<li><code>kubernetes/org</code> PR adding the lead to
+<code>website-maintainers</code>; a SIG Docs chair approves. Then
+<code>git remote set-url --push upstream no_push</code>.</li>
+<li><strong>Freeze <code>k/website</code>:</strong> file an issue with
+the <code>tide/merge-blocker</code> label (use the Labels gear icon, not
+a <code>/tide</code> command). Announce it in
+<code>#release-docs</code>, <code>#sig-docs</code>,
+<code>#sig-release</code> and
+<code>#kubernetes-contributors</code>.</li>
+<li>Check no stale <code>release-1.&lt;N-1&gt;</code> branch exists,
+then create it from <code>main</code> (needs write access).</li>
+<li>A chair creates the Netlify site for
+<code>release-1.&lt;N-1&gt;</code> at
+<code>v1-&lt;N-1&gt;.docs.kubernetes.io</code>.</li>
+<li>Merge <code>main</code> into <code>dev-N</code> and into
+<code>release-1.&lt;N-1&gt;</code>, both with <strong>Create a merge
+commit</strong>. <strong>Record the last commit hash of
+<code>release-1.&lt;N-1&gt;</code>.</strong></li>
+<li>Retarget the N-1 sunset PR to
+<code>release-1.&lt;N-1&gt;</code>.</li>
+<li><code>lgtm</code> + <code>approved</code> on the integration PR, the
+release blog, the sunset PRs and <code>schedule.yaml</code>.</li>
+</ol>
+<h2 id="release-day-r">Release day (R)</h2>
+<p>Coordinate the timing of each step with the Branch Manager, the SIG
+Docs chair and the Release Lead. Don't start until the release is
+cut.</p>
+<ol type="1">
+<li>Merge the integration PR (<code>dev-N</code> → <code>main</code>)
+with <strong>Create a merge commit</strong>. <strong>Don't delete
+<code>dev-N</code></strong> when GitHub offers. <strong>Record the merge
+commit hash.</strong></li>
+<li>Watch the <a
+href="https://app.netlify.com/sites/kubernetes-io-main-staging/deploys">Netlify
+build</a>, then check the live site:
+<ul class="task-list">
+<li><label><input type="checkbox" />Version dropdown shows vN as latest;
+vN-1 links to its archive site</label></li>
+<li><label><input type="checkbox" /><a
+href="https://kubernetes.io/docs/home/supported-doc-versions/">Supported
+doc versions</a> lists vN</label></li>
+<li><label><input type="checkbox" /><a
+href="https://kubernetes.io/docs/reference/">API reference</a>
+opens</label></li>
+<li><label><input type="checkbox" />A few new feature pages load; click
+around the nav</label></li>
+</ul></li>
+<li>Merge the release blog (merge commit) and send the link to the
+release team.</li>
+<li>Merge <code>schedule.yaml</code>; post <code>/hold cancel</code> on
+the four sunset PRs.</li>
+<li><strong>Unfreeze:</strong> remove <code>tide/merge-blocker</code>,
+close the issue, announce in the same four channels.</li>
+<li><strong>Close</strong> (never delete) the vN milestone.</li>
+<li>Tag <code>snapshot-final-v&lt;N-1&gt;</code> (the hash from R−1) and
+<code>snapshot-initial-vN</code> (the merge hash), push, and draft the
+GitHub release. This can wait a day.</li>
+</ol>
+<h2 id="after-the-release">After the release</h2>
+<ul>
+<li>Create <code>dev-N+1</code>, update the prow milestone applier,
+create the N+1 milestone, point Netlify's vnext site at
+<code>dev-N+1</code>, update Slack.</li>
+<li>Remove the lead's temporary <code>website-maintainers</code>
+access.</li>
+<li><strong>Reference docs:</strong> generated from the final
+<code>vN.0</code> tag, with website PRs against <code>main</code>. See
+<a href="reference-docs.html">Reference docs</a> and the <a
+href="https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/">release-generation
+guide</a>. That guide's examples are written as "current version + 1",
+so after release day they show N+1: use N everywhere.</li>
+<li>Retro with SIG Docs, handbook updates, transition call with the next
+lead.</li>
+</ul>
+<h2 id="keep-people-informed">Keep people informed</h2>
+<p>Post progress in <strong>#release-docs</strong>, not only in the
+team's private group:</p>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Post</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start of release week</td>
+<td>Release notes status, final notes and freeze dates</td>
+</tr>
+<tr>
+<td>Pre-release PRs open</td>
+<td>Sunset, <code>schedule.yaml</code> and patch-version PRs; freeze
+time confirmed</td>
+</tr>
+<tr>
+<td>R−2</td>
+<td>Final notes merged; freeze heads-up (also
+<code>#sig-docs</code>)</td>
+</tr>
+<tr>
+<td>R−1</td>
+<td>Freeze announcement (four channels)</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Release complete, unfreeze (four channels), thanks</td>
+</tr>
+<tr>
+<td>After</td>
+<td>Reference-docs progress until every PR merges</td>
+</tr>
+</tbody>
+</table>
+</div>
+  </main>
+
+  <footer>
+    <span>Kubernetes Release Team · Docs subteam</span>
+    <span><a href="https://github.com/Caesarsage/k8s-docs-guide">Source on GitHub</a></span>
+    <span class="disclaimer">Not an official Kubernetes release site. These are community notes; the source of truth is the <a href="https://github.com/kubernetes/sig-release/tree/master/release-team/role-handbooks/docs">Docs role handbook</a>.</span>
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>
+  if (window.mermaid && document.querySelector("pre.mermaid")) {
+    var dark = document.documentElement.dataset.theme === "dark" ||
+      (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+    mermaid.initialize({ startOnLoad: true, theme: dark ? "dark" : "neutral" });
+  }
+</script>
+</body>
+</html>

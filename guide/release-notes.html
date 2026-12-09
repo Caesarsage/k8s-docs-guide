@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes generation — how it actually works · v1.38 Docs Training</title>
+<title>Release notes generation — how it actually works · K8s Docs Guide</title>
+<link rel="stylesheet" href="../assets/site-nav.css">
+<script src="../assets/site.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
   :root {
@@ -65,37 +67,8 @@
 
   .page { max-width: 52rem; margin: 0 auto; padding: 0 1.5rem 6rem; }
 
-  /* ---------- site nav (shared with the deck) + masthead ---------- */
+  /* ---------- masthead ---------- */
 
-  .site-nav {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: var(--ground);
-    border-bottom: 1px solid var(--rule);
-    padding-top: env(safe-area-inset-top, 0px);
-  }
-  .site-nav ul {
-    list-style: none;
-    max-width: 61rem;
-    margin: 0 auto;
-    padding: .7rem 1.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: .35rem 1.3rem;
-    font-family: var(--f-mono);
-    font-size: .74rem;
-  }
-  .site-nav li:first-child { margin-right: auto; }
-  .site-nav a { color: var(--ink-soft); text-decoration: none; }
-  .site-nav a:hover { color: var(--accent); }
-  .site-nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
-  .site-nav .brand { color: var(--ink); font-weight: 700; }
-  @media (max-width: 44rem) {
-    .site-nav ul { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
-    .site-nav li:first-child { margin-right: .4rem; }
-  }
   h2[id], h3[id] { scroll-margin-top: 4rem; }
 
   .masthead { padding: 3.5rem 0 2rem; border-bottom: 2px solid var(--ink); margin-bottom: 2.5rem; }
@@ -231,27 +204,47 @@
   }
 
   @media print {
-    nav, footer { display: none; }
+    footer { display: none; }
     pre { white-space: pre-wrap; }
   }
 </style>
 </head>
 <body>
 <nav class="site-nav" aria-label="Site">
-  <ul>
-    <li><a class="brand" href="../">v1.38 Docs</a></li>
-    <li><a href="../">Onboarding</a></li>
-    <li><a href="../present.html">Slides</a></li>
-    <li><a href="release-notes-walkthrough.html">Release notes: step by step</a></li>
-    <li><a href="release-notes.html" aria-current="page">Release notes: how it works</a></li>
-    <li><a href="reference-docs.html">Reference docs</a></li>
-  </ul>
+  <div class="nav-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">⎈</span><span>K8s Docs Guide</span></a>
+    <ul class="nav-menus">
+      <li>
+        <details class="menu">
+          <summary>Guide</summary>
+          <ul class="panel">
+            <li><a href="../guide/release-notes-walkthrough.html"><strong>Release notes: step by step</strong><span>Run krel from install to PR</span></a></li>
+            <li><a href="../guide/release-notes.html"><strong>Release notes: how it works</strong><span>Maps, pipeline and labs</span></a></li>
+            <li><a href="../guide/reference-docs.html"><strong>Reference docs</strong><span>API, components, kubectl, kubeadm, config</span></a></li>
+            <li><a href="../guide/release-week.html"><strong>Release week &amp; day</strong><span>Freeze, release day and after</span></a></li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details class="menu">
+          <summary>v1.38</summary>
+          <ul class="panel">
+            <li><a href="../releases/v1.38/"><strong>Onboarding</strong><span>Team, timeline and how we work</span></a></li>
+            <li><a href="../releases/v1.38/slides.html"><strong>Slides</strong><span>The onboarding call deck</span></a></li>
+            <li><a href="../releases/v1.38/plan.html"><strong>Release-week plan</strong><span>Who owns what, 9–16 Dec</span></a></li>
+          </ul>
+        </details>
+      </li>
+    </ul>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+      <span class="icon-moon" aria-hidden="true">☾</span><span class="icon-sun" aria-hidden="true">☀</span>
+    </button>
+  </div>
 </nav>
-
 <div class="page">
 
   <header class="masthead">
-    <div class="eyebrow">v1.38 Docs · Training</div>
+    <div class="eyebrow">Guide</div>
     <h1>Release notes generation — how it actually works</h1>
   </header>
 
@@ -811,8 +804,9 @@ Talk: Kubernetes Release Notes Tips &amp; Tricks</a></li>
   </main>
 
   <footer>
-    <span>Kubernetes v1.38 · SIG Release · Docs Subteam</span>
-    <span>Maintained by @Caesarsage</span>
+    <span>Kubernetes Release Team · Docs subteam</span>
+    <span><a href="https://github.com/Caesarsage/k8s-docs-guide">Source on GitHub</a></span>
+    <span class="disclaimer">Not an official Kubernetes release site. These are community notes; the source of truth is the <a href="https://github.com/kubernetes/sig-release/tree/master/release-team/role-handbooks/docs">Docs role handbook</a>.</span>
   </footer>
 
 </div>

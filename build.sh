@@ -1,17 +1,54 @@
 #!/usr/bin/env bash
-# Renders training/*.md to HTML. Needs pandoc 3.8+. Re-run after editing any training page.
+# Builds the site. Needs pandoc 3.8+ and python3. Re-run after editing any .md page or build/nav.html.
+#
+#   index.md                  -> index.html                  (home)
+#   guide/*.md                -> guide/*.html                (release-agnostic guide)
+#   releases/<v>/*.md         -> releases/<v>/*.html         (one folder per release)
+#   releases/<v>/index.html, slides.html are hand-written; their nav is refreshed from build/nav.html.
 set -euo pipefail
 
-cd "$(dirname "$0")/training"
+cd "$(dirname "$0")"
 
-for md in *.md; do
-  page="${md%.md}"
+render() { # <md> <root> <eyebrow>
+  local md=$1 root=$2 eyebrow=$3
+  local out="${md%.md}.html"
   pandoc "$md" \
     --from gfm --to html5 --standalone \
     --template build/template.html \
     --lua-filter build/filter.lua \
     --syntax-highlighting=none \
-    --variable "page-$page=true" \
-    --output "$page.html"
-  echo "training/$page.html"
+    --variable "root=$root" \
+    --variable "eyebrow=$eyebrow" \
+    --output "$out"
+  echo "$out"
+}
+
+render index.md "./" "Kubernetes Release Team · Docs"
+
+for md in guide/*.md; do
+  render "$md" "../" "Guide"
+done
+
+for dir in releases/*/; do
+  version=$(basename "$dir")
+  for md in "$dir"*.md; do
+    [ -e "$md" ] || continue
+    render "$md" "../../" "$version · Release"
+  done
+
+  # Hand-written pages: replace everything between <!-- nav --> and <!-- /nav -->.
+  for html in "$dir"index.html "$dir"slides.html; do
+    [ -e "$html" ] || continue
+    python3 - "$html" <<'PY'
+import re, sys
+path = sys.argv[1]
+nav = open("build/nav.html").read().replace("$root$", "../../")
+page = open(path).read()
+new = re.sub(r"<!-- nav -->.*?<!-- /nav -->", "<!-- nav -->\n" + nav + "<!-- /nav -->", page, flags=re.S)
+if new == page and "<!-- nav -->" not in page:
+    sys.exit(f"{path}: missing <!-- nav --> markers")
+open(path, "w").write(new)
+print(path)
+PY
+  done
 done

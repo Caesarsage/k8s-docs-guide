@@ -19,12 +19,17 @@ function Link(el)
     return el
   end
 
-  -- Team-internal files (log.md, CHECKLIST.md) aren't published; keep the text only.
-  if t:match("^%.%./") then
+  -- The lead's private notes (log.md, CHECKLIST.md, templates.md) aren't published; keep the text only.
+  local private = { ["log.md"] = true, ["CHECKLIST.md"] = true, ["templates.md"] = true }
+  local file = t:match("([^/#]+%.md)#?.*$")
+  if file and private[file] then
     return el.content
   end
 
-  el.target = (t:gsub("^([%w%-]+)%.md(#?.*)$", "%1.html%2"))
+  -- Links to other pages of this site: page.md -> page.html.
+  if not t:match("^%a+:") then
+    el.target = (t:gsub("%.md(#?.*)$", ".html%1"))
+  end
   return el
 end
 

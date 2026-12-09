@@ -1,5 +1,10 @@
 # Reference documentation generation — teaching this to shadows
 
+> **Timing changed in v1.38.** Reference docs are generated **after** the release, from the final
+> `vN.0` tag, with website PRs against `main`. That's what v1.35 and v1.37 did too. Section 2 below
+> still describes the earlier plan (from `rc.0`, into `dev-N`); see
+> [Release week & release day](release-week.md#after-the-release) for the current steps.
+
 Six reference sets, three generators, nine pull requests, and a window that opens the same day as
 Docs Freeze. I've run this alone for the last two cycles; this cycle it gets split across the three
 buddy pairs.

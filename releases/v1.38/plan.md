@@ -45,7 +45,7 @@ Recheck on 15 Dec in case another patch ships. The four sunset PRs need the same
 | [ ] | Release-day PoC from SIG Docs (Netlify, branch creation, blog) | @Caesarsage | Fri 11 |
 | [ ] | Release cut time from the Branch Manager | @Caesarsage | Fri 11 |
 | [ ] | kubeadm docs confirmation in #sig-cluster-lifecycle (handbook template) · [More info](#kubeadm-confirmation--whtssub) | @whtssub | Fri 11 |
-| [ ] | Localization discussion comment with freeze + release dates (handbook template) · [More info](#localization-notice--yashasvimisra2798) | @yashasvimisra2798 | Fri 11 |
+| [ ] | Localization discussion comment with freeze + release dates (handbook template) · [More info](#localization-notice--caesarsage) | @Caesarsage | Mon 14 |
 | [ ] | #sig-docs freeze notice with freeze + release dates · [More info](#sig-docs-freeze-notice--caesarsage) | @Caesarsage | Mon 14 |
 | [ ] | Follow #57398 off `dev-1.38` · [More info](#follow-57398-off-dev-138--yashasvimisra2798) | @yashasvimisra2798 | Mon 14 |
 | [x] | `website-maintainers` access ([k/org#6629](https://github.com/kubernetes/org/pull/6629), already merged) | @Caesarsage | Mon 14 |
@@ -253,9 +253,9 @@ Thank you!
 
 Report the answer in our thread. If anything's missing, tell @Caesarsage straight away.
 
-### Localization notice — @yashasvimisra2798
+### Localization notice — @Caesarsage
 
-Comment on the localization discussion from the start of the cycle (ask @Caesarsage for the link):
+Comment on the localization discussion from the start of the cycle:
 
 ```
 Hello localization team leads! :wave:

@@ -190,6 +190,8 @@
     vertical-align: top;
   }
   td:last-child, th:last-child { padding-right: 0; }
+  td input[type="checkbox"] { accent-color: var(--accent); margin: .2rem 0 0; }
+  tr.done td:not(:first-child) { opacity: .55; }
 
   footer {
     margin-top: 4rem;
@@ -254,6 +256,7 @@ Written Wed 9 Dec, after Docs Freeze (62/62 merged, 7 no docs needed, 0
 open). The reusable version of these steps, without the v1.38 numbers,
 is <a href="../../guide/release-week.html">Release week &amp; release
 day</a>.</p>
+<p><strong>Lead:</strong> @Caesarsage</p>
 <p><strong>Shadows:</strong> @ChieloChi, @AnshumanTripathi,
 @yashasvimisra2798, @whtssub</p>
 <h2 id="state-on-9-dec">State on 9 Dec</h2>
@@ -269,7 +272,7 @@ href="https://github.com/kubernetes/sig-release/pull/3151">sig-release#3151</a>
 </tr>
 <tr>
 <td>rc.1</td>
-<td>Tagged 9 Dec. <strong>@yashasvimisra2798 is doing the rc.1 release
+<td>Tagged 9 Dec. <strong>@AnshumanTripathi is doing the rc.1 release
 notes; @Caesarsage is doing the final release notes</strong></td>
 </tr>
 <tr>
@@ -340,37 +343,48 @@ need the same numbers.</p>
 <table>
 <thead>
 <tr>
+<th style="text-align: center;">Done</th>
 <th>Task</th>
 <th>Owner</th>
 <th>By</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="done">
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done" checked></td>
 <td>Merge rc.0 notes (<a
 href="https://github.com/kubernetes/sig-release/pull/3151">#3151</a>)</td>
 <td>@AnshumanTripathi, @Caesarsage reviews</td>
 <td>Wed 9</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>rc.1 release notes · <a
 href="../../guide/release-notes-walkthrough.html">More info</a></td>
-<td>@yashasvimisra2798, @Caesarsage reviews</td>
+<td>@AnshumanTripathi, @Caesarsage reviews</td>
 <td>Fri 11</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Final release notes: style pass, review PR, #chairs-and-techleads
 post</td>
 <td><strong>@Caesarsage</strong></td>
 <td>PR by Thu 10</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Final release notes <strong>merged</strong>; close the Known Issues
 issue</td>
 <td><strong>@Caesarsage</strong></td>
 <td><strong>Mon 14 AoE</strong></td>
 </tr>
-<tr>
+<tr class="done">
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done" checked></td>
 <td>Four <code>hugo.toml</code> sunset PRs (1.37 → <code>main</code>
 then <code>release-1.37</code>; 1.36; 1.35; 1.34), all on hold · <a
 href="#four-hugotoml-sunset-prs--chielochi">More info</a></td>
@@ -378,12 +392,16 @@ href="#four-hugotoml-sunset-prs--chielochi">More info</a></td>
 <td>Fri 11</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td><code>dev-1.38</code> patch-version fix (table above) · <a
 href="#dev-138-patch-version-fix--chielochi">More info</a></td>
 <td>@ChieloChi</td>
 <td>Fri 11</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td><code>schedule.yaml</code> PR on <code>dev-1.38</code> · <a
 href="#scheduleyaml-pr--anshumantripathi">More info</a></td>
 <td>@AnshumanTripathi; @Caesarsage gets the Release Manager
@@ -391,27 +409,37 @@ href="#scheduleyaml-pr--anshumantripathi">More info</a></td>
 <td>Fri 11</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Release blog ready for review</td>
 <td>@Caesarsage, with Comms</td>
 <td>Thu 10 AoE</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Release-day PoC from SIG Docs (Netlify, branch creation, blog)</td>
 <td>@Caesarsage</td>
 <td>Fri 11</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Release cut time from the Branch Manager</td>
 <td>@Caesarsage</td>
 <td>Fri 11</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>kubeadm docs confirmation in #sig-cluster-lifecycle (handbook
 template) · <a href="#kubeadm-confirmation--whtssub">More info</a></td>
 <td>@whtssub</td>
 <td>Fri 11</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Localization discussion comment with freeze + release dates
 (handbook template) · <a
 href="#localization-notice--yashasvimisra2798">More info</a></td>
@@ -419,23 +447,41 @@ href="#localization-notice--yashasvimisra2798">More info</a></td>
 <td>Fri 11</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
+<td>#sig-docs freeze notice with freeze + release dates · <a
+href="#sig-docs-freeze-notice--caesarsage">More info</a></td>
+<td>@Caesarsage</td>
+<td>Mon 14</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Follow #57398 off <code>dev-1.38</code> · <a
 href="#follow-57398-off-dev-138--yashasvimisra2798">More info</a></td>
 <td>@yashasvimisra2798</td>
 <td>Mon 14</td>
 </tr>
-<tr>
-<td><code>k/org</code> PR for <code>website-maintainers</code></td>
+<tr class="done">
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done" checked></td>
+<td><code>website-maintainers</code> access (<a
+href="https://github.com/kubernetes/org/pull/6629">k/org#6629</a>,
+already merged)</td>
 <td>@Caesarsage</td>
 <td>Mon 14</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Milestone review: list what's still on 1.38 · <a
 href="#milestone-list--anshumantripathi-mon-14-dec">More info</a></td>
 <td>@AnshumanTripathi lists, @Caesarsage decides</td>
 <td>Mon 14</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Release team status update</td>
 <td>@Caesarsage</td>
 <td>Mon 14</td>
@@ -448,35 +494,46 @@ href="#milestone-list--anshumantripathi-mon-14-dec">More info</a></td>
 <table>
 <thead>
 <tr>
+<th style="text-align: center;">Done</th>
 <th>Task</th>
 <th>Owner</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Freeze <code>k/website</code> (<code>tide/merge-blocker</code>
 issue) · <a href="../../guide/release-week.html#the-day-before-r1">More
 info</a></td>
 <td>@Caesarsage</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Create <code>release-1.37</code> + Netlify site
 <code>k8s-v1-37</code></td>
 <td>@Caesarsage + SIG Docs chair</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Retarget the 1.37 sunset PR to <code>release-1.37</code> · <a
 href="#retarget-the-137-sunset-pr--chielochi-tue-15-dec">More
 info</a></td>
 <td>@ChieloChi</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Sync <code>main</code> → <code>dev-1.38</code> and →
 <code>release-1.37</code> (merge commits); record the last
 <code>release-1.37</code> hash</td>
 <td>@Caesarsage</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td><code>lgtm</code> + <code>approved</code> on #57502, the blog, the
 sunset PRs, <code>schedule.yaml</code> · <a
 href="#chase-reviews--chielochi-mon-14--tue-15-dec">More info</a></td>
@@ -490,18 +547,23 @@ href="#chase-reviews--chielochi-mon-14--tue-15-dec">More info</a></td>
 <table>
 <thead>
 <tr>
+<th style="text-align: center;">Done</th>
 <th>Task</th>
 <th>Owner</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Merge #57502 (merge commit, keep <code>dev-1.38</code>, record the
 hash) · <a href="../../guide/release-week.html#release-day-r">More
 info</a></td>
 <td>@Caesarsage</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Live-site click-through: nav, version dropdown, API reference,
 supported versions · <a
 href="#live-site-check--yashasvimisra2798--whtssub-wed-16-dec">More
@@ -509,19 +571,27 @@ info</a></td>
 <td>@yashasvimisra2798 + @whtssub check, @Caesarsage confirms</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Publish the release blog; send the link to the release team</td>
 <td>@Caesarsage</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Merge <code>schedule.yaml</code> and the four sunset PRs</td>
 <td>@Caesarsage</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Unfreeze <code>k/website</code>; close the 1.38 milestone (never
 delete)</td>
 <td>@Caesarsage</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Snapshot tags + GitHub release (can slip to 17 Dec)</td>
 <td>@Caesarsage</td>
 </tr>
@@ -533,34 +603,45 @@ delete)</td>
 <table>
 <thead>
 <tr>
+<th style="text-align: center;">Done</th>
 <th>Task</th>
 <th>Owner</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td><code>dev-1.39</code>, prow milestone applier, 1.39 milestone,
 Netlify, Slack, reassign</td>
 <td>@Caesarsage + chair</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Remove @Caesarsage's temporary <code>website-maintainers</code>
 access</td>
 <td>@Caesarsage</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Reference docs: Kubernetes API, HTML + Markdown · <a
 href="https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/">More
 info</a></td>
 <td>@ChieloChi</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Reference docs: components, kubectl, kubeadm · <a
 href="https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/">More
 info</a></td>
 <td>@AnshumanTripathi</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Reference docs: configuration API (<code>genref</code>) + review all
 PRs · <a
 href="https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/">More
@@ -568,15 +649,21 @@ info</a></td>
 <td>@Caesarsage</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Reference docs preview checks</td>
 <td>@yashasvimisra2798 (@ChieloChi's PRs), @whtssub (@AnshumanTripathi's
 PRs)</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Handbook + release-generation guide fixes (below)</td>
 <td>@Caesarsage, or @ChieloChi drafts</td>
 </tr>
 <tr>
+<td
+style="text-align: center;"><input type="checkbox" disabled aria-label="Done"></td>
 <td>Retro, transition call with the 1.39 lead</td>
 <td>@Caesarsage</td>
 </tr>
@@ -830,6 +917,15 @@ Thank you!</code></pre>
 No action needed from you, but a heads-up: the kubernetes/website repo will be frozen from Tuesday 15 December for the v1.38 release on Wednesday 16 December. Branches main and dev-1.38 are up to date.
 
 Let me know if I can help with anything. Thanks!</code></pre>
+<h3 id="sig-docs-freeze-notice--caesarsage">#sig-docs freeze notice —
+@Caesarsage</h3>
+<p>Post in #sig-docs once the cut time is confirmed:</p>
+<pre><code>:loudspeaker: *Notice from the v1.38 Release Docs team*
+
+Hi #sig-docs team :wave: heads-up: kubernetes/website will be frozen from Tuesday 15 December, [TIME] UTC, for the v1.38 release on Wednesday 16 December. No PRs will merge during the freeze. We&#39;ll post here again once the release is out and the repo is unfrozen.
+
+cc: @subhasmita @Yashasvi Misra @anshuman @Chielo
+Thank you!</code></pre>
 <h3 id="follow-57398-off-dev-138--yashasvimisra2798">Follow #57398 off
 <code>dev-1.38</code> — @yashasvimisra2798</h3>
 <p>@katcosgrove asked the author on 2 Dec whether it can be closed. If
@@ -908,7 +1004,7 @@ release day.</strong> Its examples use
 use 1.38 everywhere.</li>
 <li><strong>Ownership.</strong> The sunset PRs were lead-only in the
 original plan; they're delegated to @ChieloChi. @Caesarsage took the
-final release notes from the shadows; @yashasvimisra2798 has the rc.1
+final release notes from the shadows; @AnshumanTripathi has the rc.1
 notes.</li>
 </ul>
 <h3 id="for-the-retro--handbook">For the retro / handbook</h3>

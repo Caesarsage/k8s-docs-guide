@@ -4,6 +4,8 @@ Who owns what from 9 Dec until after the release on Wed 16 Dec 2026. Written Wed
 Freeze (62/62 merged, 7 no docs needed, 0 open). The reusable version of these steps, without the
 v1.38 numbers, is [Release week & release day](../../guide/release-week.md).
 
+**Lead:** @Caesarsage
+
 **Shadows:** @ChieloChi, @AnshumanTripathi, @yashasvimisra2798, @whtssub
 
 ## State on 9 Dec
@@ -11,7 +13,7 @@ v1.38 numbers, is [Release week & release day](../../guide/release-week.md).
 | | |
 |---|---|
 | rc.0 | Tagged; `release-1.38` cut 6 Dec. rc.0 notes merged 9 Dec: [sig-release#3151](https://github.com/kubernetes/sig-release/pull/3151) (@AnshumanTripathi) |
-| rc.1 | Tagged 9 Dec. **@yashasvimisra2798 is doing the rc.1 release notes; @Caesarsage is doing the final release notes** |
+| rc.1 | Tagged 9 Dec. **@AnshumanTripathi is doing the rc.1 release notes; @Caesarsage is doing the final release notes** |
 | Integration PR | [#57502](https://github.com/kubernetes/website/pull/57502) (`dev-1.38` → `main`, on hold). Its `hugo.toml` has stale patch versions — see below |
 | #59986 | Closed, milestone cleared; author can reopen against `main` after release |
 | #57398 | Still on `dev-1.38` (draft, hold). Needs closing or moving before the freeze |
@@ -30,58 +32,59 @@ Recheck on 15 Dec in case another patch ships. The four sunset PRs need the same
 
 ## Pre-release (9 – 15 Dec)
 
-| Task | Owner | By |
-|---|---|---|
-| Merge rc.0 notes ([#3151](https://github.com/kubernetes/sig-release/pull/3151)) | @AnshumanTripathi, @Caesarsage reviews | Wed 9 |
-| rc.1 release notes · [More info](../../guide/release-notes-walkthrough.md) | @yashasvimisra2798, @Caesarsage reviews | Fri 11 |
-| Final release notes: style pass, review PR, #chairs-and-techleads post | **@Caesarsage** | PR by Thu 10 |
-| Final release notes **merged**; close the Known Issues issue | **@Caesarsage** | **Mon 14 AoE** |
-| Four `hugo.toml` sunset PRs (1.37 → `main` then `release-1.37`; 1.36; 1.35; 1.34), all on hold · [More info](#four-hugotoml-sunset-prs--chielochi) | @ChieloChi | Fri 11 |
-| `dev-1.38` patch-version fix (table above) · [More info](#dev-138-patch-version-fix--chielochi) | @ChieloChi | Fri 11 |
-| `schedule.yaml` PR on `dev-1.38` · [More info](#scheduleyaml-pr--anshumantripathi) | @AnshumanTripathi; @Caesarsage gets the Release Manager `/lgtm` | Fri 11 |
-| Release blog ready for review | @Caesarsage, with Comms | Thu 10 AoE |
-| Release-day PoC from SIG Docs (Netlify, branch creation, blog) | @Caesarsage | Fri 11 |
-| Release cut time from the Branch Manager | @Caesarsage | Fri 11 |
-| kubeadm docs confirmation in #sig-cluster-lifecycle (handbook template) · [More info](#kubeadm-confirmation--whtssub) | @whtssub | Fri 11 |
-| Localization discussion comment with freeze + release dates (handbook template) · [More info](#localization-notice--yashasvimisra2798) | @yashasvimisra2798 | Fri 11 |
-| Follow #57398 off `dev-1.38` · [More info](#follow-57398-off-dev-138--yashasvimisra2798) | @yashasvimisra2798 | Mon 14 |
-| `k/org` PR for `website-maintainers` | @Caesarsage | Mon 14 |
-| Milestone review: list what's still on 1.38 · [More info](#milestone-list--anshumantripathi-mon-14-dec) | @AnshumanTripathi lists, @Caesarsage decides | Mon 14 |
-| Release team status update | @Caesarsage | Mon 14 |
+| Done | Task | Owner | By |
+|:-:|---|---|---|
+| [x] | Merge rc.0 notes ([#3151](https://github.com/kubernetes/sig-release/pull/3151)) | @AnshumanTripathi, @Caesarsage reviews | Wed 9 |
+| [ ] | rc.1 release notes · [More info](../../guide/release-notes-walkthrough.md) | @AnshumanTripathi, @Caesarsage reviews | Fri 11 |
+| [ ] | Final release notes: style pass, review PR, #chairs-and-techleads post | **@Caesarsage** | PR by Thu 10 |
+| [ ] | Final release notes **merged**; close the Known Issues issue | **@Caesarsage** | **Mon 14 AoE** |
+| [x] | Four `hugo.toml` sunset PRs (1.37 → `main` then `release-1.37`; 1.36; 1.35; 1.34), all on hold · [More info](#four-hugotoml-sunset-prs--chielochi) | @ChieloChi | Fri 11 |
+| [ ] | `dev-1.38` patch-version fix (table above) · [More info](#dev-138-patch-version-fix--chielochi) | @ChieloChi | Fri 11 |
+| [ ] | `schedule.yaml` PR on `dev-1.38` · [More info](#scheduleyaml-pr--anshumantripathi) | @AnshumanTripathi; @Caesarsage gets the Release Manager `/lgtm` | Fri 11 |
+| [ ] | Release blog ready for review | @Caesarsage, with Comms | Thu 10 AoE |
+| [ ] | Release-day PoC from SIG Docs (Netlify, branch creation, blog) | @Caesarsage | Fri 11 |
+| [ ] | Release cut time from the Branch Manager | @Caesarsage | Fri 11 |
+| [ ] | kubeadm docs confirmation in #sig-cluster-lifecycle (handbook template) · [More info](#kubeadm-confirmation--whtssub) | @whtssub | Fri 11 |
+| [ ] | Localization discussion comment with freeze + release dates (handbook template) · [More info](#localization-notice--yashasvimisra2798) | @yashasvimisra2798 | Fri 11 |
+| [ ] | #sig-docs freeze notice with freeze + release dates · [More info](#sig-docs-freeze-notice--caesarsage) | @Caesarsage | Mon 14 |
+| [ ] | Follow #57398 off `dev-1.38` · [More info](#follow-57398-off-dev-138--yashasvimisra2798) | @yashasvimisra2798 | Mon 14 |
+| [x] | `website-maintainers` access ([k/org#6629](https://github.com/kubernetes/org/pull/6629), already merged) | @Caesarsage | Mon 14 |
+| [ ] | Milestone review: list what's still on 1.38 · [More info](#milestone-list--anshumantripathi-mon-14-dec) | @AnshumanTripathi lists, @Caesarsage decides | Mon 14 |
+| [ ] | Release team status update | @Caesarsage | Mon 14 |
 
 ## Tue 15 Dec — day before
 
-| Task | Owner |
-|---|---|
-| Freeze `k/website` (`tide/merge-blocker` issue) · [More info](../../guide/release-week.md#the-day-before-r1) | @Caesarsage |
-| Create `release-1.37` + Netlify site `k8s-v1-37` | @Caesarsage + SIG Docs chair |
-| Retarget the 1.37 sunset PR to `release-1.37` · [More info](#retarget-the-137-sunset-pr--chielochi-tue-15-dec) | @ChieloChi |
-| Sync `main` → `dev-1.38` and → `release-1.37` (merge commits); record the last `release-1.37` hash | @Caesarsage |
-| `lgtm` + `approved` on #57502, the blog, the sunset PRs, `schedule.yaml` · [More info](#chase-reviews--chielochi-mon-14--tue-15-dec) | @Caesarsage; @ChieloChi chases reviews |
+| Done | Task | Owner |
+|:-:|---|---|
+| [ ] | Freeze `k/website` (`tide/merge-blocker` issue) · [More info](../../guide/release-week.md#the-day-before-r1) | @Caesarsage |
+| [ ] | Create `release-1.37` + Netlify site `k8s-v1-37` | @Caesarsage + SIG Docs chair |
+| [ ] | Retarget the 1.37 sunset PR to `release-1.37` · [More info](#retarget-the-137-sunset-pr--chielochi-tue-15-dec) | @ChieloChi |
+| [ ] | Sync `main` → `dev-1.38` and → `release-1.37` (merge commits); record the last `release-1.37` hash | @Caesarsage |
+| [ ] | `lgtm` + `approved` on #57502, the blog, the sunset PRs, `schedule.yaml` · [More info](#chase-reviews--chielochi-mon-14--tue-15-dec) | @Caesarsage; @ChieloChi chases reviews |
 
 ## Wed 16 Dec — release day
 
-| Task | Owner |
-|---|---|
-| Merge #57502 (merge commit, keep `dev-1.38`, record the hash) · [More info](../../guide/release-week.md#release-day-r) | @Caesarsage |
-| Live-site click-through: nav, version dropdown, API reference, supported versions · [More info](#live-site-check--yashasvimisra2798--whtssub-wed-16-dec) | @yashasvimisra2798 + @whtssub check, @Caesarsage confirms |
-| Publish the release blog; send the link to the release team | @Caesarsage |
-| Merge `schedule.yaml` and the four sunset PRs | @Caesarsage |
-| Unfreeze `k/website`; close the 1.38 milestone (never delete) | @Caesarsage |
-| Snapshot tags + GitHub release (can slip to 17 Dec) | @Caesarsage |
+| Done | Task | Owner |
+|:-:|---|---|
+| [ ] | Merge #57502 (merge commit, keep `dev-1.38`, record the hash) · [More info](../../guide/release-week.md#release-day-r) | @Caesarsage |
+| [ ] | Live-site click-through: nav, version dropdown, API reference, supported versions · [More info](#live-site-check--yashasvimisra2798--whtssub-wed-16-dec) | @yashasvimisra2798 + @whtssub check, @Caesarsage confirms |
+| [ ] | Publish the release blog; send the link to the release team | @Caesarsage |
+| [ ] | Merge `schedule.yaml` and the four sunset PRs | @Caesarsage |
+| [ ] | Unfreeze `k/website`; close the 1.38 milestone (never delete) | @Caesarsage |
+| [ ] | Snapshot tags + GitHub release (can slip to 17 Dec) | @Caesarsage |
 
 ## After the release
 
-| Task | Owner |
-|---|---|
-| `dev-1.39`, prow milestone applier, 1.39 milestone, Netlify, Slack, reassign | @Caesarsage + chair |
-| Remove @Caesarsage's temporary `website-maintainers` access | @Caesarsage |
-| Reference docs: Kubernetes API, HTML + Markdown · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/) | @ChieloChi |
-| Reference docs: components, kubectl, kubeadm · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/) | @AnshumanTripathi |
-| Reference docs: configuration API (`genref`) + review all PRs · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/) | @Caesarsage |
-| Reference docs preview checks | @yashasvimisra2798 (@ChieloChi's PRs), @whtssub (@AnshumanTripathi's PRs) |
-| Handbook + release-generation guide fixes (below) | @Caesarsage, or @ChieloChi drafts |
-| Retro, transition call with the 1.39 lead | @Caesarsage |
+| Done | Task | Owner |
+|:-:|---|---|
+| [ ] | `dev-1.39`, prow milestone applier, 1.39 milestone, Netlify, Slack, reassign | @Caesarsage + chair |
+| [ ] | Remove @Caesarsage's temporary `website-maintainers` access | @Caesarsage |
+| [ ] | Reference docs: Kubernetes API, HTML + Markdown · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/) | @ChieloChi |
+| [ ] | Reference docs: components, kubectl, kubeadm · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/) | @AnshumanTripathi |
+| [ ] | Reference docs: configuration API (`genref`) + review all PRs · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/) | @Caesarsage |
+| [ ] | Reference docs preview checks | @yashasvimisra2798 (@ChieloChi's PRs), @whtssub (@AnshumanTripathi's PRs) |
+| [ ] | Handbook + release-generation guide fixes (below) | @Caesarsage, or @ChieloChi drafts |
+| [ ] | Retro, transition call with the 1.39 lead | @Caesarsage |
 
 ## How to do the delegated tasks
 
@@ -262,6 +265,19 @@ No action needed from you, but a heads-up: the kubernetes/website repo will be f
 Let me know if I can help with anything. Thanks!
 ```
 
+### #sig-docs freeze notice — @Caesarsage
+
+Post in #sig-docs once the cut time is confirmed:
+
+```
+:loudspeaker: *Notice from the v1.38 Release Docs team*
+
+Hi #sig-docs team :wave: heads-up: kubernetes/website will be frozen from Tuesday 15 December, [TIME] UTC, for the v1.38 release on Wednesday 16 December. No PRs will merge during the freeze. We'll post here again once the release is out and the repo is unfrozen.
+
+cc: @subhasmita @Yashasvi Misra @anshuman @Chielo
+Thank you!
+```
+
 ### Follow #57398 off `dev-1.38` — @yashasvimisra2798
 
 @katcosgrove asked the author on 2 Dec whether it can be closed. If there's no reply by Fri 11, comment:
@@ -317,7 +333,7 @@ Every Slack message tags the team: put `cc: @Destiny Erhabor @subhasmita @Yashas
   `{{< skew currentVersionAddMinor 1 >}}`, which renders 1.38 today and 1.39 once `main` is v1.38.
   Tell the team to use 1.38 everywhere.
 - **Ownership.** The sunset PRs were lead-only in the original plan; they're delegated to @ChieloChi. @Caesarsage took the
-  final release notes from the shadows; @yashasvimisra2798 has the rc.1 notes.
+  final release notes from the shadows; @AnshumanTripathi has the rc.1 notes.
 
 ### For the retro / handbook
 

@@ -39,7 +39,21 @@ function CodeBlock(el)
   end
 end
 
+-- A first cell of "[ ]" or "[x]" renders as a read-only checkbox; done rows get class "done".
+local function checkbox(row)
+  local cell = row.cells[1]
+  local mark = cell and pandoc.utils.stringify(cell.contents):match("^%[([ xX]?)%]$")
+  if not mark then return end
+  local done = mark:lower() == "x"
+  cell.contents = { pandoc.Plain { pandoc.RawInline("html",
+    '<input type="checkbox" disabled aria-label="Done"' .. (done and " checked" or "") .. ">") } }
+  if done then row.attr.classes:insert("done") end
+end
+
 function Table(el)
+  for _, body in ipairs(el.bodies) do
+    for _, row in ipairs(body.body) do checkbox(row) end
+  end
   return pandoc.Div(el, { class = "scroll" })
 end
 

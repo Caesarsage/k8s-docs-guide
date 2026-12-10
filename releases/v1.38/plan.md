@@ -10,8 +10,8 @@ v1.38 numbers, is [Release week & release day](../../guide/release-week.md).
 
 | | |
 |---|---|
-| rc.0 | Tagged; `release-1.38` cut 6 Dec. rc.0 notes in review: [sig-release#3151](https://github.com/kubernetes/sig-release/pull/3151) (@AnshumanTripathi) |
-| rc.1 | Scheduled today. **@Caesarsage is doing the rc.1 and final release notes** |
+| rc.0 | Tagged; `release-1.38` cut 6 Dec. rc.0 notes merged 9 Dec: [sig-release#3151](https://github.com/kubernetes/sig-release/pull/3151) (@AnshumanTripathi) |
+| rc.1 | Tagged 9 Dec. **@yashasvimisra2798 is doing the rc.1 release notes; @Caesarsage is doing the final release notes** |
 | Integration PR | [#57502](https://github.com/kubernetes/website/pull/57502) (`dev-1.38` → `main`, on hold). Its `hugo.toml` has stale patch versions — see below |
 | #59986 | Closed, milestone cleared; author can reopen against `main` after release |
 | #57398 | Still on `dev-1.38` (draft, hold). Needs closing or moving before the freeze |
@@ -33,7 +33,7 @@ Recheck on 15 Dec in case another patch ships. The four sunset PRs need the same
 | Task | Owner | By |
 |---|---|---|
 | Merge rc.0 notes ([#3151](https://github.com/kubernetes/sig-release/pull/3151)) | @AnshumanTripathi, @Caesarsage reviews | Wed 9 |
-| rc.1 release notes | **@Caesarsage** | once rc.1 is tagged |
+| rc.1 release notes · [More info](../../guide/release-notes-walkthrough.md) | @yashasvimisra2798, @Caesarsage reviews | Fri 11 |
 | Final release notes: style pass, review PR, #chairs-and-techleads post | **@Caesarsage** | PR by Thu 10 |
 | Final release notes **merged**; close the Known Issues issue | **@Caesarsage** | **Mon 14 AoE** |
 | Four `hugo.toml` sunset PRs (1.37 → `main` then `release-1.37`; 1.36; 1.35; 1.34), all on hold · [More info](#four-hugotoml-sunset-prs--chielochi) | @ChieloChi | Fri 11 |
@@ -317,7 +317,7 @@ Every Slack message tags the team: put `cc: @Destiny Erhabor @subhasmita @Yashas
   `{{< skew currentVersionAddMinor 1 >}}`, which renders 1.38 today and 1.39 once `main` is v1.38.
   Tell the team to use 1.38 everywhere.
 - **Ownership.** The sunset PRs were lead-only in the original plan; they're delegated to @ChieloChi. @Caesarsage took the
-  rc.1 and final release notes from the shadows.
+  final release notes from the shadows; @yashasvimisra2798 has the rc.1 notes.
 
 ### For the retro / handbook
 

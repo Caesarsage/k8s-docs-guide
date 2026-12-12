@@ -16,7 +16,7 @@ v1.38 numbers, is [Release week & release day](../../guide/release-week.md).
 | rc.1           | Tagged 9 Dec. rc.1 notes folded into the final release notes ([sig-release#3157](https://github.com/kubernetes/sig-release/pull/3157), @Caesarsage)                                      |
 | Integration PR | [#57502](https://github.com/kubernetes/website/pull/57502) (`dev-1.38` → `main`, on hold). Its `hugo.toml` has stale patch versions — see below        |
 | #59986         | Closed, milestone cleared; author can reopen against `main` after release                                                                              |
-| #57398         | Still on `dev-1.38` (draft, hold). Needs closing or moving before the freeze                                                                           |
+| #57398         | Closed 12 Dec. No PRs left on `dev-1.38`                                                                           |
 | Freeze         | **Tue 15 Dec, 24h before the cut.** Cut time not published yet — ask the Branch Manager                                                                |
 
 ### `dev-1.38` patch versions (fix before release day)
@@ -47,7 +47,7 @@ Recheck on 15 Dec in case another patch ships. The four sunset PRs need the same
 | [ ]  | kubeadm docs confirmation in #sig-cluster-lifecycle (handbook template) · [More info](#kubeadm-confirmation--whtssub)                              | @whtssub                                                        | Fri 11         |
 | [ ]  | Localization discussion comment with freeze + release dates (handbook template) · [More info](#localization-notice--caesarsage)                    | @Caesarsage                                                     | Mon 14         |
 | [ ]  | #sig-docs freeze notice with freeze + release dates · [More info](#sig-docs-freeze-notice--caesarsage)                                             | @Caesarsage                                                     | Mon 14         |
-| [ ]  | Follow #57398 off `dev-1.38` · [More info](#follow-57398-off-dev-138--yashasvimisra2798)                                                           | @yashasvimisra2798                                              | Mon 14         |
+| [x]  | Follow #57398 off `dev-1.38` · [More info](#follow-57398-off-dev-138--yashasvimisra2798)                                                           | @Caesarsage                                                     | Mon 14         |
 | [x]  | `website-maintainers` access ([k/org#6629](https://github.com/kubernetes/org/pull/6629), already merged)                                           | @Caesarsage                                                     | Mon 14         |
 | [ ]  | Milestone review: list what's still on 1.38 · [More info](#milestone-list--anshumantripathi-mon-14-dec)                                            | @AnshumanTripathi lists, @Caesarsage decides                    | Mon 14         |
 | [ ]  | Release team status update                                                                                                                         | @Caesarsage                                                     | Mon 14         |

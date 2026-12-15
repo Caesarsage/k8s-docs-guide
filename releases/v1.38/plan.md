@@ -75,16 +75,15 @@ Recheck on 15 Dec in case another patch ships. The four sunset PRs need the same
 
 ## After the release
 
-| Done | Task                                                                                                                                                     | Owner                                                                     |
-| :--: | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| [ ]  | `dev-1.39`, prow milestone applier, 1.39 milestone, Netlify, Slack, reassign                                                                             | @Caesarsage + chair                                                       |
-| [ ]  | Remove @Caesarsage's temporary `website-maintainers` access                                                                                              | @Caesarsage                                                               |
-| [ ]  | Reference docs: Kubernetes API, HTML + Markdown · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/)               | @ChieloChi                                                                |
-| [ ]  | Reference docs: components, kubectl, kubeadm · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/)                  | @AnshumanTripathi                                                         |
-| [ ]  | Reference docs: configuration API (`genref`) · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/)                  | @Caesarsage                                                               |
-| [ ]  | Reference docs reviews and preview checks                                                                                                                | @yashasvimisra2798 (@ChieloChi's PRs), @whtssub (@AnshumanTripathi's PRs), @Caesarsage (all PRs) |
-| [ ]  | Handbook + release-generation guide fixes (below)                                                                                                        | @Caesarsage, or @ChieloChi drafts                                         |
-| [ ]  | Retro, transition call with the 1.39 lead                                                                                                                | @Caesarsage                                                               |
+| Done | Task                                                                                                                                       | Owner                             | Reviewer                        |
+| :--: | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------- | ------------------------------- |
+| [ ]  | `dev-1.39`, prow milestone applier, 1.39 milestone, Netlify, Slack, reassign                                                               | @Caesarsage + chair               |                                 |
+| [ ]  | Remove @Caesarsage's temporary `website-maintainers` access                                                                                | @Caesarsage                       |                                 |
+| [ ]  | Reference docs: Kubernetes API, HTML + Markdown · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/) | @ChieloChi                        | @yashasvimisra2798, @Caesarsage |
+| [ ]  | Reference docs: components, kubectl, kubeadm · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/)    | @AnshumanTripathi                 | @whtssub, @Caesarsage           |
+| [ ]  | Reference docs: configuration API (`genref`) · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/)    | @Caesarsage                       |                                 |
+| [ ]  | Handbook + release-generation guide fixes (below)                                                                                          | @Caesarsage, or @ChieloChi drafts |                                 |
+| [ ]  | Retro, transition call with the 1.39 lead                                                                                                  | @Caesarsage                       |                                 |
 
 ## How to do the delegated tasks
 

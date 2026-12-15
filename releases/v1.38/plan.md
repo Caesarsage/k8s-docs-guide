@@ -81,7 +81,7 @@ Recheck on 15 Dec in case another patch ships. The four sunset PRs need the same
 | [ ]  | Remove @Caesarsage's temporary `website-maintainers` access                                                                                | @Caesarsage                       |                                 |
 | [ ]  | Reference docs: Kubernetes API, HTML + Markdown · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/) | @ChieloChi                        | @yashasvimisra2798, @Caesarsage |
 | [ ]  | Reference docs: components, kubectl, kubeadm · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/)    | @AnshumanTripathi                 | @whtssub, @Caesarsage           |
-| [ ]  | Reference docs: configuration API (`genref`) · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/)    | @Caesarsage                       |                                 |
+| [ ]  | Reference docs: configuration API (`genref`) · [More info](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/)    | @Caesarsage                       | @AnshumanTripathi               |
 | [ ]  | Handbook + release-generation guide fixes (below)                                                                                          | @Caesarsage, or @ChieloChi drafts |                                 |
 | [ ]  | Retro, transition call with the 1.39 lead                                                                                                  | @Caesarsage                       |                                 |
 

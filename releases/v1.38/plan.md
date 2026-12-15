@@ -8,16 +8,16 @@ v1.38 numbers, is [Release week & release day](../../guide/release-week.md).
 
 **Shadows:** @ChieloChi, @AnshumanTripathi, @yashasvimisra2798, @whtssub
 
-## State on 9 Dec
+## State on 15 Dec
 
 |                |                                                                                                                                                        |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | rc.0           | Tagged; `release-1.38` cut 6 Dec. rc.0 notes merged 9 Dec: [sig-release#3151](https://github.com/kubernetes/sig-release/pull/3151) (@AnshumanTripathi) |
 | rc.1           | Tagged 9 Dec. rc.1 notes folded into the final release notes ([sig-release#3157](https://github.com/kubernetes/sig-release/pull/3157), @Caesarsage)                                      |
-| Integration PR | [#57502](https://github.com/kubernetes/website/pull/57502) (`dev-1.38` → `main`, on hold). Its `hugo.toml` has stale patch versions — see below        |
+| Integration PR | [#57502](https://github.com/kubernetes/website/pull/57502) (`dev-1.38` → `main`, on hold). Needs `lgtm` + `approved`. `dev-1.38` synced with `main` in [#61075](https://github.com/kubernetes/website/pull/61075)        |
 | #59986         | Closed, milestone cleared; author can reopen against `main` after release                                                                              |
-| #57398         | Closed 12 Dec. No PRs left on `dev-1.38`                                                                           |
-| Freeze         | **Tue 15 Dec, 24h before the cut.** Cut time not published yet — ask the Branch Manager                                                                |
+| #57398         | Closed 12 Dec. Only [#60757](https://github.com/kubernetes/website/pull/60757) (`schedule.yaml`) is open on `dev-1.38`                                                                           |
+| Freeze         | **Frozen Tue 15 Dec, 20:00 UTC** ([#61074](https://github.com/kubernetes/website/issues/61074)). Cut at about 16:00 UTC on Wed 16 Dec                                                                |
 
 ### `dev-1.38` patch versions (fix before release day)
 
@@ -37,30 +37,30 @@ Recheck on 15 Dec in case another patch ships. The four sunset PRs need the same
 | [x]  | Merge rc.0 notes ([#3151](https://github.com/kubernetes/sig-release/pull/3151))                                                                    | @AnshumanTripathi, @Caesarsage reviews                          | Wed 9          |
 | [x]  | rc.1 release notes (folded into the final PR, [sig-release#3157](https://github.com/kubernetes/sig-release/pull/3157)) · [More info](../../guide/release-notes-walkthrough.md)                                                                         | @Caesarsage                                                     | Fri 11         |
 | [x]  | Final release notes: style pass, review PR ([#3157](https://github.com/kubernetes/sig-release/pull/3157)), #chairs-and-techleads post                                                                             | **@Caesarsage**                                                 | PR by Thu 10   |
-| [ ]  | Final release notes **merged**; close the Known Issues issue                                                                                       | **@Caesarsage**                                                 | **Mon 14 AoE** |
+| [x]  | Final release notes **merged**; close the Known Issues issue                                                                                       | **@Caesarsage**                                                 | **Mon 14 AoE** |
 | [x]  | Four `hugo.toml` sunset PRs (1.37 → `main` then `release-1.37`; 1.36; 1.35; 1.34), all on hold · [More info](#four-hugotoml-sunset-prs--chielochi) | @ChieloChi                                                      | Fri 11         |
 | [x]  | `dev-1.38` patch-version fix (table above), merged in [#60601](https://github.com/kubernetes/website/pull/60601) · [More info](#dev-138-patch-version-fix--chielochi)                                                    | @ChieloChi                                                      | Fri 11         |
-| [ ]  | `schedule.yaml` PR on `dev-1.38` · [More info](#scheduleyaml-pr--anshumantripathi)                                                                 | @AnshumanTripathi; @Caesarsage gets the Release Manager `/lgtm` | Fri 11         |
+| [x]  | `schedule.yaml` PR on `dev-1.38` ([#60757](https://github.com/kubernetes/website/pull/60757), on hold) · [More info](#scheduleyaml-pr--anshumantripathi)                                                                 | @AnshumanTripathi; @Caesarsage gets the Release Manager `/lgtm` | Fri 11         |
 | [ ]  | Release blog ready for review                                                                                                                      | @Caesarsage, with Comms                                         | Thu 10 AoE     |
-| [ ]  | Release-day PoC from SIG Docs (Netlify, branch creation, blog)                                                                                     | @Caesarsage                                                     | Fri 11         |
-| [ ]  | Release cut time from the Branch Manager                                                                                                           | @Caesarsage                                                     | Fri 11         |
-| [ ]  | kubeadm docs confirmation in #sig-cluster-lifecycle (handbook template) · [More info](#kubeadm-confirmation--whtssub)                              | @whtssub                                                        | Fri 11         |
-| [ ]  | Localization discussion comment with freeze + release dates (handbook template) · [More info](#localization-notice--caesarsage)                    | @Caesarsage                                                     | Mon 14         |
-| [ ]  | #sig-docs freeze notice with freeze + release dates · [More info](#sig-docs-freeze-notice--caesarsage)                                             | @Caesarsage                                                     | Mon 14         |
+| [x]  | Release-day PoC from SIG Docs (Netlify, branch creation, blog)                                                                                     | @Caesarsage                                                     | Fri 11         |
+| [x]  | Release cut time from the Branch Manager (about 16:00 UTC Wed 16)                                                                                                           | @Caesarsage                                                     | Fri 11         |
+| [x]  | kubeadm docs confirmation in #sig-cluster-lifecycle (handbook template), confirmed complete · [More info](#kubeadm-confirmation--whtssub)                              | @whtssub                                                        | Fri 11         |
+| [x]  | Localization discussion comment with freeze + release dates (handbook template) · [More info](#localization-notice--caesarsage)                    | @Caesarsage                                                     | Mon 14         |
+| [x]  | #sig-docs freeze notice with freeze + release dates · [More info](#sig-docs-freeze-notice--caesarsage)                                             | @Caesarsage                                                     | Mon 14         |
 | [x]  | Follow #57398 off `dev-1.38` · [More info](#follow-57398-off-dev-138--yashasvimisra2798)                                                           | @Caesarsage                                                     | Mon 14         |
 | [x]  | `website-maintainers` access ([k/org#6629](https://github.com/kubernetes/org/pull/6629), already merged)                                           | @Caesarsage                                                     | Mon 14         |
-| [ ]  | Milestone review: list what's still on 1.38 · [More info](#milestone-list--anshumantripathi-mon-14-dec)                                            | @AnshumanTripathi lists, @Caesarsage decides                    | Mon 14         |
-| [ ]  | Release team status update                                                                                                                         | @Caesarsage                                                     | Mon 14         |
+| [x]  | Milestone review: list what's still on 1.38 · [More info](#milestone-list--anshumantripathi-mon-14-dec)                                            | @AnshumanTripathi lists, @Caesarsage decides                    | Mon 14         |
+| [x]  | Release team status update                                                                                                                         | @Caesarsage                                                     | Mon 14         |
 
 ## Tue 15 Dec — day before
 
 | Done | Task                                                                                                                                 | Owner                                  |
 | :--: | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
-| [ ]  | Freeze `k/website` (`tide/merge-blocker` issue) · [More info](../../guide/release-week.md#the-day-before-r1)                         | @Caesarsage                            |
-| [ ]  | Create `release-1.37` + Netlify site `k8s-v1-37`                                                                                     | @Caesarsage + SIG Docs chair           |
-| [ ]  | Retarget the 1.37 sunset PR to `release-1.37` · [More info](#retarget-the-137-sunset-pr--chielochi-tue-15-dec)                       | @ChieloChi                             |
-| [ ]  | Sync `main` → `dev-1.38` and → `release-1.37` (merge commits); record the last `release-1.37` hash                                   | @Caesarsage                            |
-| [ ]  | `lgtm` + `approved` on #57502, the blog, the sunset PRs, `schedule.yaml` · [More info](#chase-reviews--chielochi-mon-14--tue-15-dec) | @Caesarsage; @ChieloChi chases reviews |
+| [x]  | Freeze `k/website` ([#61074](https://github.com/kubernetes/website/issues/61074)) · [More info](../../guide/release-week.md#the-day-before-r1)                         | @Caesarsage                            |
+| [ ]  | Create `release-1.37` (done) + Netlify site `k8s-v1-37` (Kat, Wed before the cut)                                                                                     | @Caesarsage + SIG Docs chair           |
+| [x]  | Retarget the 1.37 sunset PR to `release-1.37` · [More info](#retarget-the-137-sunset-pr--chielochi-tue-15-dec)                       | @ChieloChi                             |
+| [x]  | Sync `main` → `dev-1.38` ([#61075](https://github.com/kubernetes/website/pull/61075)) and → `release-1.37` (merge commits); last `release-1.37` hash `fb6f79ec`                                   | @Caesarsage                            |
+| [ ]  | `lgtm` + `approved` on #57502 (sunset PRs and `schedule.yaml` done) · [More info](#chase-reviews--chielochi-mon-14--tue-15-dec) | @Caesarsage; @ChieloChi chases reviews |
 
 ## Wed 16 Dec — release day
 
@@ -263,19 +263,19 @@ Comment on the localization discussion from the start of the cycle:
 ```
 Hello localization team leads! :wave:
 
-No action needed from you, but a heads-up: the kubernetes/website repo will be frozen from Tuesday 15 December for the v1.38 release on Wednesday 16 December. Branches main and dev-1.38 are up to date.
+No action needed from you, but a heads-up: the kubernetes/website repo will be frozen from Tuesday 15 December, 16:00 UTC, for the v1.38 release on Wednesday 16 December. Branches main and dev-1.38 are up to date.
 
 Let me know if I can help with anything. Thanks!
 ```
 
 ### #sig-docs freeze notice — @Caesarsage
 
-Post in #sig-docs once the cut time is confirmed:
+Post in #sig-docs:
 
 ```
 :loudspeaker: *Notice from the v1.38 Release Docs team*
 
-Hi #sig-docs team :wave: heads-up: kubernetes/website will be frozen from Tuesday 15 December, [TIME] UTC, for the v1.38 release on Wednesday 16 December. No PRs will merge during the freeze. We'll post here again once the release is out and the repo is unfrozen.
+Hi #sig-docs team :wave: heads-up: kubernetes/website will be frozen from Tuesday 15 December, 16:00 UTC, for the v1.38 release on Wednesday 16 December. No PRs will merge during the freeze. We'll post here again once the release is out and the repo is unfrozen.
 
 cc: @subhasmita @Yashasvi Misra @anshuman @Chielo
 Thank you!

@@ -18,7 +18,7 @@ The per-release page listing every task with its owner, due date and the exact c
 _Avoid_: Checklist, tracker
 
 **Task catalog**:
-The release-agnostic list of every Release Docs task, each with a title, owner role, due offset, commands, Guide link and Detection rule. Changes rarely, and benefits every later release.
+The release-agnostic list of every Release Docs task from the start of the cycle to after the release, each with a title, owner role, due offset, commands, Guide link and Detection rule. Changes rarely, and benefits every later release.
 _Avoid_: Template, checklist
 
 **Task**:
@@ -26,8 +26,16 @@ One entry in the Task catalog; in a Plan it is bound to a person, a date and tha
 _Avoid_: Step, item, action
 
 **Due offset**:
-When a Task is due, relative to the release day R (for example R-7, R-2 AoE, R-1 cut-24h, R, R+1).
+When a Task is due, counted from a Key date (for example R-7, R-2 AoE, R-1 cut-24h, docs-freeze-7, start+7).
 _Avoid_: Deadline, date
+
+**Key date**:
+A date in the release timeline that Due offsets count from: release day (R), the start of the cycle, Enhancements Freeze, the two docs deadlines, Code Freeze and Docs Freeze. Set in the Release config; estimated from R, and marked `~`, until it is.
+_Avoid_: Milestone (that is the GitHub milestone), deadline
+
+**Repeating task**:
+A Task done many times in a cycle (weekly branch sync, release notes for each pre-release). It has one entry and one tick; who does it each time is in the team's sign-up sheet.
+_Avoid_: Recurring task, series
 
 **Draft**:
 A paste-ready message (Slack post, GitHub comment, issue body) attached to a Task and filled from the Roster and facts. Drafts are never sent by the generator.

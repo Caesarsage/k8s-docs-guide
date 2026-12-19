@@ -259,6 +259,7 @@ DETECTORS = {
     "unfreeze": _unfreeze,
     "final_notes_merged": _pr_state("final_notes_pr"),
     "final_notes_open": _pr_state("final_notes_pr", "open"),
+    "integration_open": _pr_state("integration_pr", "open"),
     "integration_merged": _pr_state("integration_pr"),
     "schedule_open": _pr_state("schedule_pr", "open"),
     "schedule_merged": _pr_state("schedule_pr"),

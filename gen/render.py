@@ -106,6 +106,13 @@ def plan_markdown(cfg, catalog, tasks, facts, tracking_issue=None):
         ]
         lines += [f"| {k} | {v} |" for k, v in rows] + [""]
 
+    shown = config.key_date_labels(cfg)
+    lines += ["| Key date | When |", "| --- | --- |"]
+    lines += [f"| {label} | {shown[name]} |" for name, label, _ in dates.KEY_DATES] + [""]
+    if any(t["_due"]["estimated"] for t in tasks):
+        lines += ["Dates marked `~` are estimates from the release date. Add the real key dates under"
+                  " `dates:` in `release.yaml` once the release timeline is published.", ""]
+
     by_phase = {}
     for t in tasks:
         by_phase.setdefault(t["_phase"], []).append(t)

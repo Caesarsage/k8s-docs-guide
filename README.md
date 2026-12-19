@@ -17,8 +17,8 @@ Site: https://caesarsage.github.io/k8s-docs-guide/
 | `build/nav.html` | The nav bar, shared by every page |
 | `build/template.html`, `build/filter.lua` | Pandoc template and link filter for the `.md` pages |
 | `assets/` | Shared nav styles, the light/dark toggle, and `plan.js` (ticks and copy buttons on plan pages) |
-| `tasks.yaml` | Task catalog: every Docs task, its due offset from release day, commands and drafts |
-| `releases/<version>/release.yaml` | Release config: dates, people, assignments, fact overrides |
+| `tasks.yaml` | Task catalog: every Docs task in the cycle, its due offset from a key date, commands and drafts |
+| `releases/<version>/release.yaml` | Release config: release date, key dates, people, assignments, fact overrides |
 | `gen/` | Plan generator (`python -m gen --help`) |
 | `CONTEXT.md`, `docs/` | Glossary, decisions, and the generator plan |
 
@@ -45,8 +45,9 @@ to `main` and every 30 minutes.
 
 ## Release plans
 
-1. The new Lead opens **Guide → Start a release** on the site, fills in the date and team, and checks
-   the plan preview. Submitting opens GitHub with `releases/vX.Y/release.yaml` filled in; propose it
+1. The new Lead opens **Guide → Start a release** on the site, fills in the release date, the key
+   dates from the release timeline (or leaves them to be estimated) and the team, and checks the
+   plan preview. Submitting opens GitHub with `releases/vX.Y/release.yaml` filled in; propose it
    as a PR. (CLI alternative: `.venv/bin/python -m gen new 1.39`.)
 2. The `check` workflow validates the PR. After it merges, the workflow renders the plan and creates the
    "v1.39 Release Docs tracking" issue in this repo. The Lead ticks tasks there; the plan page mirrors

@@ -22,6 +22,8 @@ ROLE_LABELS = {
     "comms": "Comms",
 }
 TEAM_ROLES = ("lead", "shadow")
+# Key dates the release timeline gives as "Anywhere on Earth" deadlines.
+AOE_KEY_DATES = ("enhancements-freeze", "placeholder", "code-freeze", "docs-freeze")
 
 
 class ConfigError(Exception):
@@ -39,7 +41,14 @@ def load_catalog():
         if t["id"] in seen:
             raise ConfigError(f"tasks.yaml: duplicate task id {t['id']!r}")
         seen.add(t["id"])
-        dates.parse(t["due"])
+        try:
+            dates.parse(t["due"])
+            if t.get("repeats") or t.get("until"):
+                if not (t.get("repeats") and t.get("until")):
+                    raise ValueError("a repeating task needs both 'repeats' and 'until'")
+                dates.parse(t["until"])
+        except ValueError as e:
+            raise ConfigError(f"tasks.yaml: task {t['id']}: {e}") from None
     return data
 
 
@@ -55,6 +64,12 @@ def load_release(release_dir):
             raise ConfigError(f"{path}: {key!r} is required")
     if not isinstance(cfg["release_date"], dt.date):
         raise ConfigError(f"{path}: release_date must be a date like 2027-04-21")
+    cfg["dates"] = cfg.get("dates") or {}
+    for name, value in cfg["dates"].items():
+        if name not in dates.KEY_LABELS:
+            raise ConfigError(f"{path}: dates.{name} is not a key date (use {', '.join(dates.KEY_LABELS)})")
+        if not isinstance(value, dt.date):
+            raise ConfigError(f"{path}: dates.{name} must be a date like 2027-04-08")
     leads = [k for k, p in cfg["people"].items() if p.get("role", k) == "lead"]
     if len(leads) != 1:
         raise ConfigError(f"{path}: people needs exactly one person with role lead (found {leads})")
@@ -71,6 +86,15 @@ def load_release(release_dir):
 def version_parts(release):
     major, minor = (int(x) for x in str(release).split("."))
     return major, minor
+
+
+def key_date_labels(cfg):
+    """Each Key date as the Plan shows it, by name."""
+    out = {}
+    for name in dates.KEY_LABELS:
+        offset = f"{name} AoE" if name in AOE_KEY_DATES else name
+        out[name] = dates.due(offset, cfg["release_date"], key_dates=cfg.get("dates"))["label"]
+    return out
 
 
 def base_context(cfg):
@@ -101,6 +125,8 @@ def base_context(cfg):
         "cut_utc": cut,
         "notes_review_by": dates.short(r - dt.timedelta(days=3)),
         "notes_merge_by": dates.due("R-2 AoE", r)["label"],
+        # {{key.docs_freeze}} and friends.
+        "key": {name.replace("-", "_"): label for name, label in key_date_labels(cfg).items()},
         "team_gh": ", ".join("@" + p["gh"] for p in people.values() if p["role"] in TEAM_ROLES),
         "blog_url": f"https://kubernetes.io/blog/{r:%Y/%m/%d}/kubernetes-v{v(minor).replace('.', '-')}-release/",
         "people": people,
@@ -141,7 +167,7 @@ def bind_tasks(catalog, cfg):
         for ref in [t["owner"], t.get("reviewer")] + list(t.get("helpers") or []):
             if ref and ref not in cfg["people"] and ref not in ROLE_LABELS:
                 raise ConfigError(f"task {t['id']}: {ref!r} is neither a roster key nor a role")
-        t["_due"] = dates.due(t["due"], cfg["release_date"], cfg.get("cut_utc"))
+        t["_due"] = dates.due_for(t, cfg["release_date"], cfg.get("cut_utc"), cfg.get("dates"))
         t["_phase"] = dates.phase(t["due"])
     tasks.sort(key=lambda t: t["_due"]["sort"])
     return tasks

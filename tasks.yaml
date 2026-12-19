@@ -1,10 +1,14 @@
-# Task catalog: every Release Docs task from the final release notes to after the release.
+# Task catalog: every Release Docs task, from the start of the cycle to after the release.
 # Release-agnostic: per-release values come from releases/vX.Y/release.yaml and discovery.
 #
 # Fields
 #   id        stable key; ticks in the Tracking issue are kept by it (don't rename lightly)
 #   title     short, imperative
-#   due       Due offset from release day R: R, R-2, R+14, "R-2 AoE", "R-1 cut-24h"
+#   due       Due offset from a Key date: R, R-2, R+14, "R-2 AoE", "R-1 cut-24h", docs-freeze-7,
+#             "placeholder AoE". Key dates: R (release day), start, enhancements-freeze, placeholder,
+#             code-freeze, ready-for-review, docs-freeze
+#   repeats   for a repeating task: how often ("Weekly"); due is then the first date
+#   until     for a repeating task: the Due offset of the last date
 #   owner     roster key or role (lead, shadow, chair, branch-manager, release-manager, comms)
 #   reviewer  optional, same forms
 #   handbook  official SIG Release handbook section (linked first)
@@ -16,12 +20,349 @@
 #
 # Template values: {{release}} {{prev}} {{next}} {{minor}} {{archived}} {{r_long}} {{r_short}}
 # {{freeze_long}} {{cut_utc}} {{blog_url}} {{lead.gh}} {{people.<key>.gh}} {{facts.<name>...}}
+# {{key.placeholder}} {{key.ready_for_review}} {{key.docs_freeze}} (and the other Key dates)
 
 handbook: https://github.com/kubernetes/sig-release/blob/master/release-team/role-handbooks/docs/Release-Timeline.md
 
 tasks:
 
-# --- Before the release ------------------------------------------------------------------------
+# --- Start of the cycle ------------------------------------------------------------------------
+
+- id: join-channels
+  title: Join the channels and groups; introduce yourself to the Release Lead
+  due: start
+  owner: lead
+  handbook: "#connect-with-release-team"
+  notes: |
+    Slack: `#sig-release`, `#sig-docs`, `#release-docs`, `#release-notes`, `#release-management`,
+    `#release-comms`. Mailing lists: kubernetes-sig-release, kubernetes-sig-docs, dev. The
+    release-team groups are managed by PR (see the access task).
+
+- id: timeline-check
+  title: Check the release timeline lists the three docs deadlines
+  due: start+4
+  owner: lead
+  handbook: "#overview"
+  notes: |
+    Placeholder PRs open, PRs ready for review, and Docs Freeze, each with an AoE or UTC time. Ask the
+    Release Lead to add any that are missing, then copy the dates into `dates:` in
+    `releases/v{{release}}/release.yaml` so this plan stops estimating them.
+
+- id: select-shadows
+  title: Select the shadows with the Release Lead
+  due: start+4
+  owner: lead
+  reviewer: release-lead
+  handbook: "#select-shadows"
+  notes: |
+    From the shadow survey results. Prefer people active in SIG Docs and returning shadows who want
+    to lead. DM each candidate to confirm they are still available before the team is announced.
+
+- id: contact-shadows
+  title: Create the team Slack group and send the first onboarding tasks
+  due: start+7
+  owner: lead
+  handbook: "#contact-selected-shadows"
+  notes: |
+    The handbook has both message templates. Add the shadows to the release contact sheet.
+
+- id: access-setup
+  title: Team and access PRs
+  due: start+7
+  owner: lead
+  handbook: "#access--permission-setup"
+  notes: |
+    - `kubernetes/sig-release`: add the Docs team to `releases/release-{{release}}/release-team.md`.
+    - `kubernetes/k8s.io`: add the team's emails to the `release-team` and `release-team-shadows` groups.
+    - `kubernetes/kubernetes`: add the Lead to `CHANGELOG/OWNERS`.
+    - `kubernetes/website`: add the Lead to `sig-docs-en-owners` in `OWNERS_ALIASES`.
+    - `kubernetes/org`: add the team to `website-milestone-maintainers` and `release-team`.
+
+- id: integration-pr
+  title: Open the integration PR (`dev-{{release}}` → `main`, on hold) and the first `hugo.toml` PR
+  due: start+7
+  owner: lead
+  handbook: "#update-the-website-configuration-ahead-of-the-release"
+  detect: integration_open
+  notes: |
+    The integration PR stays open and on hold for the whole cycle; every feature docs PR targets
+    `dev-{{release}}`. The first PR into `dev-{{release}}` makes v{{release}} the current version in
+    `hugo.toml`.
+  commands: |
+    gh pr create -R kubernetes/website --base main --head dev-{{release}} --title "Release {{release}}" --body "/hold until v{{release}} release day"
+
+- id: signup-sheet
+  title: Share the responsibilities sign-up sheet
+  due: start+7
+  owner: lead
+  handbook: "#responsibilities-sign-up-sheet"
+  notes: |
+    Weekly branch sync, release notes per pre-release (assignee and reviewer), Release Team and SIG
+    Docs meeting updates, burndown. Import the handbook's template into a shared sheet.
+
+- id: localization-intro
+  title: Introduce yourself to the localization teams
+  due: start+7
+  owner: lead
+  handbook: "#introduce-yourself-to-localization-teams"
+  notes: |
+    A GitHub discussion in `kubernetes/sig-release` with the release timeline. The freeze heads-up
+    in release week goes on the same discussion.
+
+- id: weekly-assignments
+  title: Post the week's assignments in the team group
+  due: start+7
+  repeats: Weekly
+  until: R
+  owner: lead
+  handbook: "#post-weekly-assignments-on-slack"
+
+- id: meeting-updates
+  title: Docs status at the Release Team and SIG Docs meetings
+  due: start+9
+  repeats: Weekly
+  until: R
+  owner: shadow
+  handbook: "#attend-meetings--slack-updates"
+  notes: |
+    Whoever is on the sign-up sheet for that week. Report yellow or red early: the handbook's
+    checklist says when.
+
+- id: branch-sync
+  title: Merge `main` into `dev-{{release}}`
+  due: start+11
+  repeats: Weekly
+  until: R-5
+  owner: shadow
+  reviewer: lead
+  handbook: "#weekly-branch-sync-prs"
+  notes: |
+    Usually on Friday. On a conflict keep the `dev-{{release}}` change and layer the `main` update on
+    top; if it isn't obvious, abort and ask in `#sig-docs`.
+  commands: |
+    git fetch upstream
+    git switch -c merged-main-dev-{{release}} upstream/dev-{{release}}
+    git merge upstream/main
+    git push origin merged-main-dev-{{release}}
+    gh pr create -R kubernetes/website --base dev-{{release}} --title "Merge main into dev-{{release}}"
+
+- id: onboarding-meeting
+  title: Hold the shadow onboarding meeting
+  due: start+14
+  owner: lead
+  handbook: "#shadow-onboarding-meeting"
+  notes: |
+    30 to 60 minutes, recorded if possible: introductions, the release process, this plan, questions.
+
+- id: tracking-board
+  title: Get to know the Docs view of the enhancements tracking board
+  due: start+14
+  owner: lead
+  handbook: "#enhancement-tracking-setup"
+
+# --- Middle of the cycle -----------------------------------------------------------------------
+
+- id: release-notes-drafts
+  title: Release notes draft PR for each pre-release
+  due: enhancements-freeze-6
+  repeats: Every pre-release
+  until: R-7
+  owner: shadow
+  reviewer: shadow
+  handbook: "#begin-generating-release-notes"
+  guide: guide/release-notes-walkthrough.md
+  notes: |
+    From alpha.1 to rc.1, by the sign-up sheet: one shadow generates with `krel release-notes`,
+    another reviews. Fix notes through map files, never in the draft alone.
+
+- id: known-issues
+  title: Open the Known Issues umbrella issue in `kubernetes/kubernetes`
+  due: enhancements-freeze-6
+  owner: lead
+  handbook: "#maintain-known-issues"
+
+- id: kep-assign
+  title: Assign each tracked KEP to a shadow on the Docs view
+  due: enhancements-freeze+2
+  owner: lead
+  handbook: "#internal-team-coordination"
+  notes: |
+    Group KEPs by owner or SIG so one shadow follows related work from first contact to merge.
+
+- id: kep-outreach
+  title: Ask every tracked KEP whether it needs docs
+  due: enhancements-freeze+3
+  owner: shadow
+  reviewer: lead
+  handbook: "#before-the-open-placeholder-pr-deadline"
+  notes: |
+    A comment on each KEP issue, from the handbook template. Every opted-in KEP is "Need docs" until
+    its owner says otherwise.
+
+- id: placeholder-reminder
+  title: Announce the placeholder PR deadline
+  due: placeholder-7
+  owner: lead
+  handbook: "#communicate-major-deadlines"
+  drafts:
+    - kind: slack
+      to: "#sig-release, #sig-docs, #chairs-and-techleads and the release subteam channels"
+      body: |
+        :loudspeaker: *Reminder from the v{{release}} Release Docs team*
+
+        The docs deadline to open a placeholder PR against `dev-{{release}}` in kubernetes/website is {{key.placeholder}}. Every enhancement that needs docs in v{{release}} needs one by then; a draft PR is enough.
+
+- id: placeholder-deadline
+  title: "Docs deadline: placeholder PRs open"
+  due: placeholder AoE
+  owner: lead
+  handbook: "#track-prs"
+  notes: |
+    Update Docs Status on the board for every KEP. Report the count at the next Release Team meeting.
+
+- id: ready-outreach
+  title: Remind docs PR owners of the ready-for-review deadline
+  due: placeholder+1
+  owner: shadow
+  handbook: "#before-the-prs-ready-for-review-deadline"
+  notes: |
+    A comment on each draft docs PR, from the handbook template.
+
+- id: ref-docs-rehearsal
+  title: Rehearse the reference docs generation
+  due: code-freeze-10
+  owner: lead
+  guide: guide/reference-docs.md
+  notes: |
+    Throwaway output from the latest pre-release tag, nothing merged. The point is to find local
+    setup problems and new configuration API versions while there is still slack.
+
+- id: comms-blog-sync
+  title: Confirm the release and feature blog PRs with Comms
+  due: code-freeze-7
+  owner: lead
+  handbook: "#late-middle-steps-weeks-7-8---sync-with-comms-team-on-the-release-blog-post"
+  drafts:
+    - kind: slack
+      to: "#release-comms"
+      body: |
+        Hi Comms team :wave: v{{release}} Docs Lead here. Can someone confirm that all blog PRs for the release are open and in review? Is there anything the Docs team can help with?
+
+- id: pick-successor
+  title: Pick a successor and confirm with them privately
+  due: code-freeze
+  owner: lead
+  handbook: "#nominate-a-docs-lead-for-the-next-release"
+  notes: |
+    Then discuss it with the subproject leads and the Release Lead in a group DM. The public
+    nomination comes after the release.
+
+- id: sig-lead-feedback
+  title: Ask SIG leads to check the release notes for their SIG
+  due: code-freeze
+  owner: lead
+  handbook: "#get-feedback-from-sig-leads"
+  notes: |
+    Set a deadline three to four days before the final notes are due, and go ahead without a SIG
+    that doesn't answer by then.
+
+- id: release-highlights
+  title: Attend the Comms release highlights meeting
+  due: code-freeze
+  owner: lead
+  handbook: "#ensure-release-highlights-are-reflected-in-the-notes"
+
+- id: ready-reminder
+  title: Announce the ready-for-review deadline
+  due: ready-for-review-7
+  owner: lead
+  handbook: "#communicate-major-deadlines"
+  drafts:
+    - kind: slack
+      to: "#sig-release, #sig-docs, #chairs-and-techleads and the release subteam channels"
+      body: |
+        :loudspeaker: *Reminder from the v{{release}} Release Docs team*
+
+        The deadline for v{{release}} docs PRs to be ready for review is {{key.ready_for_review}}. Please take your PR out of draft and ask for a technical review from your SIG by then.
+
+- id: code-freeze-status
+  title: Mark each KEP "Tracked" or "At Risk" for Docs Freeze
+  due: code-freeze+3
+  owner: shadow
+  reviewer: lead
+  handbook: "#after-the-code-freeze-deadline"
+  notes: |
+    After the Code Freeze exceptions are settled. Comment on each KEP with the handbook checklist.
+
+- id: ready-deadline
+  title: "Docs deadline: PRs ready for review; agree a review plan with SIG Docs"
+  due: ready-for-review
+  owner: lead
+  handbook: "#before-the-docs-freeze-deadline"
+  notes: |
+    Update the board, then plan the reviews with the SIG Docs leads: which PRs need an approver, and
+    which KEP owners have gone quiet and need escalating.
+
+- id: review-outreach
+  title: Remind docs PR owners of Docs Freeze and request technical reviews
+  due: ready-for-review+1
+  owner: shadow
+  handbook: "#before-the-docs-freeze-deadline"
+  notes: |
+    A PR needs `lgtm` from a technical reviewer and `approved` from SIG Docs. The KEP's `kep.yaml`
+    lists its reviewers and approvers.
+
+# --- Around Docs Freeze ------------------------------------------------------------------------
+
+- id: docs-freeze-reminder
+  title: Announce Docs Freeze
+  due: docs-freeze-7
+  owner: lead
+  handbook: "#communicate-major-deadlines"
+  drafts:
+    - kind: slack
+      to: "#sig-release, #sig-docs, #chairs-and-techleads and the release subteam channels"
+      body: |
+        :loudspeaker: *Reminder from the v{{release}} Release Docs team*
+
+        Docs Freeze for v{{release}} is {{key.docs_freeze}}. Docs PRs against `dev-{{release}}` need `lgtm` and `approved` by then. Anything not merged needs an exception request.
+
+- id: docs-freeze-followup
+  title: Follow up every docs PR that isn't mergeable yet
+  due: docs-freeze-3
+  owner: shadow
+  reviewer: lead
+  handbook: "#week-of-docs-freeze"
+  notes: |
+    A GitHub comment and a Slack DM to each owner.
+  commands: |
+    gh pr list -R kubernetes/website --base dev-{{release}} --search '-label:lgtm' --limit 100
+    gh pr list -R kubernetes/website --base dev-{{release}} --search 'label:lgtm -label:approved' --limit 100
+
+- id: docs-freeze
+  title: "Docs Freeze: every docs PR merged into `dev-{{release}}`"
+  due: docs-freeze AoE
+  owner: lead
+  handbook: "#after-docs-freeze"
+  commands: |
+    gh pr list -R kubernetes/website --base dev-{{release}} --state open
+
+- id: docs-freeze-exceptions
+  title: Comment on KEPs with unmerged docs; track exception requests
+  due: docs-freeze+1
+  owner: lead
+  handbook: "#handling-docs-freeze-exceptions"
+  notes: |
+    An approved exception needs a hard merge date before the integration merge. A denied one moves
+    the KEP to "Removed from Release" on the board.
+
+- id: external-deps
+  title: Check the Dependencies section of the release notes
+  due: docs-freeze+4
+  owner: lead
+  handbook: "#curate-the-external-dependencies-section"
+
+# --- Release week ------------------------------------------------------------------------------
 
 - id: maintainer-access
   title: Get temporary `website-maintainers` access

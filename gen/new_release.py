@@ -28,6 +28,7 @@ def scaffold(release):
         "release": str(release),
         "release_date": None,
         "cut_utc": None,
+        "dates": {},
         "tracking_repo": src.get("tracking_repo", "Caesarsage/k8s-docs-guide"),
         "people": src.get("people", {}),
         "assign": src.get("assign", {}),
@@ -37,5 +38,7 @@ def scaffold(release):
     target.mkdir(parents=True, exist_ok=True)
     text = HEADER.format(release=release) + "\n" + yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True)
     text = text.replace("release_date: null", "release_date: null   # REQUIRED, e.g. 2027-04-21")
+    text = text.replace("dates: {}", "dates: {}   # key dates from the release timeline: "
+                        + ", ".join(config.dates.KEY_LABELS))
     path.write_text(text)
     return pathlib.Path(path)

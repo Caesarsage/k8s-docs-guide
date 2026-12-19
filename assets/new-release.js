@@ -21,12 +21,24 @@
     return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })
       .replace(",", "");
   }
+  // A Key date: the one typed into the form, else an estimate from the release date.
+  function keyDate(anchor) {
+    if (anchor === "R") return { iso: s.date, estimated: false };
+    if (s.dates[anchor]) return { iso: s.dates[anchor], estimated: false };
+    var k = data.key_dates.find(function (x) { return x.name === anchor; });
+    return { iso: addDays(s.date, k.days).toISOString().slice(0, 10), estimated: true };
+  }
   function dueLabel(t) {
     if (!s.date) return "—";
-    var d = addDays(s.date, t.days);
-    if (t.mod === "AoE") return short(d) + " AoE (" + short(addDays(s.date, t.days + 1)) + ", 12:00 UTC)";
-    if (t.mod === "cut-24h") return short(d) + ", " + (s.cut ? s.cut + " UTC" : "24h before the cut");
-    return short(d);
+    var base = keyDate(t.anchor), d = addDays(base.iso, t.days), est = base.estimated ? "~" : "";
+    if (t.repeats) {
+      var last = keyDate(t.until.anchor);
+      return (base.estimated || last.estimated ? "~" : "") + t.repeats + ", " + short(d) + " to " +
+        short(addDays(last.iso, t.until.days));
+    }
+    if (t.mod === "AoE") return est + short(d) + " AoE (" + short(addDays(base.iso, t.days + 1)) + ", 12:00 UTC)";
+    if (t.mod === "cut-24h") return est + short(d) + ", " + (s.cut ? s.cut + " UTC" : "24h before the cut");
+    return est + short(d);
   }
 
   // ---------- people and refs ----------
@@ -69,7 +81,7 @@
       assign[id] = typeof a === "string" ? { owner: a }
         : { owner: a.owner, reviewer: a.reviewer, helper: (a.helpers || [])[0] };
     });
-    return { release: data.suggested, date: "", cut: l.cut_utc || "", people: people, assign: assign,
+    return { release: data.suggested, date: "", cut: l.cut_utc || "", dates: {}, people: people, assign: assign,
              skip: new Set(l.skip || []) };
   }
 
@@ -102,10 +114,16 @@
       "release: " + q(s.release),
       "release_date: " + (s.date || "null"),
       "cut_utc: " + (s.cut ? q(s.cut) : "null"),
-      "tracking_repo: " + data.repo,
-      "",
-      "people:"
+      "tracking_repo: " + data.repo
     ];
+    var given = data.key_dates.filter(function (k) { return s.dates[k.name]; });
+    if (given.length) {
+      L.push("dates:");
+      given.forEach(function (k) { L.push("  " + k.name + ": " + s.dates[k.name]); });
+    } else {
+      L.push("dates: {}   # key dates from the release timeline; estimated until filled in");
+    }
+    L.push("", "people:");
     keyed().forEach(function (p) {
       L.push("  " + p.key + ": {gh: " + q(p.gh) + ", slack: " + q(p.slack) + ", role: " + p.role + "}");
     });
@@ -212,6 +230,11 @@
       '<label>Release <input id="nr-release" value="' + esc(s.release) + '" inputmode="decimal" placeholder="1.39"></label>' +
       '<label>Release date (R) <input id="nr-date" type="date"></label>' +
       '<label>Cut time, UTC (optional) <input id="nr-cut" type="time" value="' + esc(s.cut) + '"></label></div>' +
+      "<h2>Key dates</h2><p>From the release timeline in <code>kubernetes/sig-release</code>. Leave one empty and " +
+      "the plan estimates it from the release date, marked <code>~</code>. You can add them later by PR.</p>" +
+      '<div class="nr-row">' + data.key_dates.map(function (k) {
+        return "<label>" + esc(k.label) + ' <input type="date" data-key="' + k.name + '"></label>';
+      }).join("") + "</div>" +
       "<h2>Team</h2><p>Prefilled from v" + esc(data.latest.release) + ". Replace it with this cycle's team: " +
       "one <code>lead</code>, the shadows, and anyone tasks are assigned to.</p>" +
       '<div id="nr-team"></div><button type="button" id="nr-add">Add person</button>' +
@@ -230,6 +253,7 @@
       if (el.id === "nr-release") { s.release = el.value.trim(); checkRemote(); }
       else if (el.id === "nr-date") s.date = el.value;
       else if (el.id === "nr-cut") s.cut = el.value;
+      else if (el.dataset.key) s.dates[el.dataset.key] = el.value;
       else if (el.dataset.i != null && el.dataset.f !== "role") { s.people[el.dataset.i][el.dataset.f] = el.value.trim(); renderOutput(); return; }
       else return;
       renderPlan(); renderOutput();

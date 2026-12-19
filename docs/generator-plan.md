@@ -34,8 +34,15 @@ committed (remove `*.html` from git except the hand-written `index.html`/`slides
 
 ```yaml
 release: "1.39"
-release_date: 2027-04-21        # R; every Due offset is computed from this
+release_date: 2027-04-21        # R
 cut_utc: null                   # "16:00" once the Branch Manager confirms
+dates:                          # Key dates; any left out is estimated from R and marked ~
+  start: 2027-01-11
+  enhancements-freeze: 2027-02-09
+  placeholder: 2027-03-04
+  code-freeze: 2027-03-22
+  ready-for-review: 2027-03-30
+  docs-freeze: 2027-04-08
 people:
   lead:     {gh: someone, slack: "Some One"}
   chielo:   {gh: ChieloChi, slack: Chielo, role: shadow}
@@ -54,7 +61,7 @@ tracking_issue: null             # filled by the generator on first run
 ```yaml
 - id: freeze
   title: Freeze k/website
-  due: R-1 cut-24h
+  due: R-1 cut-24h              # or docs-freeze-7, "placeholder AoE", start+7
   owner: lead
   handbook: https://github.com/kubernetes/sig-release/blob/master/release-team/role-handbooks/docs/README.md#...
   guide: guide/release-week.md#the-day-before-r1
@@ -154,8 +161,8 @@ Past releases build from their last committed config with discovery off.
 
 - The Handbook has no section for generating the reference docs, so the three `ref-docs-*` tasks
   link only the Guide. Raise it under `handbook-fixes`.
-- The catalog starts at the final release notes. Earlier tasks (onboarding, enhancement tracking,
-  Docs Freeze) are not in it yet.
-- Recurring tasks (weekly syncs) need a "repeats weekly until" form when the catalog grows to
-  the full cycle.
+- A repeating task (`repeats:` + `until:`) is one entry and one tick. If a Lead wants a tick per
+  week, that needs dated instances.
+- The estimates for Key dates are the v1.38 timeline's offsets from release day. Recheck them
+  against the next two timelines.
 - The "update Slack" and "reassign" steps need defining (asked of Kat).

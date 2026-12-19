@@ -1,7 +1,11 @@
 """The v1.38 config renders the plan that was run by hand that week."""
 
+import pathlib
 import re
+import tempfile
 import unittest
+
+import yaml
 
 from gen import config, render
 
@@ -42,6 +46,22 @@ class Plan(unittest.TestCase):
         self.assertIn("Tue 15 Dec, 16:00 UTC", r["freeze"])
         self.assertIn("Mon 14 Dec AoE (Tue 15 Dec, 12:00 UTC)", r["final-notes-merged"])
         self.assertIn("@AnshumanTripathi", r["ref-docs-components"])
+
+    def test_key_dates_come_from_the_config(self):
+        r = rows(self.md)
+        self.assertIn("Thu 29 Oct AoE (Fri 30 Oct, 12:00 UTC)", r["placeholder-deadline"])
+        self.assertIn("Thu 3 Dec AoE (Fri 4 Dec, 12:00 UTC)", r["docs-freeze"])
+        self.assertIn("Weekly, Fri 11 Sep to Fri 11 Dec", r["branch-sync"])
+        self.assertNotIn("~", "".join(r.values()))
+        self.assertIn("Docs Freeze for v1.38 is Thu 3 Dec AoE (Fri 4 Dec, 12:00 UTC).", self.md)
+
+    def test_without_key_dates_the_plan_says_it_is_estimating(self):
+        cfg = load(dates={})
+        tasks = config.bind_tasks(self.catalog, cfg)
+        md, _ = render.plan_markdown(cfg, self.catalog, tasks, None)
+        self.assertIn("| ~Thu 3 Dec AoE", rows(md)["docs-freeze"])
+        self.assertIn("Dates marked `~` are estimates", md)
+        self.assertNotIn("~", rows(md)["freeze"])
 
     def test_table_uses_github_handles_not_slack_names(self):
         table = "\n".join(rows(self.md).values())
@@ -86,6 +106,27 @@ class Binding(unittest.TestCase):
     def test_assign_to_an_unknown_person_fails(self):
         with self.assertRaises(config.ConfigError):
             config.bind_tasks(self.catalog, load(assign={"sunset-prs": "nobody"}))
+
+    def test_a_repeating_task_needs_an_end(self):
+        bad = {"tasks": [{"id": "x", "title": "X", "due": "start", "owner": "lead", "repeats": "Weekly"}]}
+        path = config.CATALOG
+        try:
+            config.CATALOG = config.ROOT / "tests" / "_bad_catalog.yaml"
+            config.CATALOG.write_text(yaml.safe_dump(bad))
+            with self.assertRaises(config.ConfigError):
+                config.load_catalog()
+        finally:
+            config.CATALOG.unlink(missing_ok=True)
+            config.CATALOG = path
+
+    def test_an_unknown_key_date_in_the_config_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = pathlib.Path(tmp) / "v9.99"
+            d.mkdir()
+            text = (V138 / "release.yaml").read_text().replace("  docs-freeze: 2026-12-03", "  thaw: 2026-12-03")
+            (d / "release.yaml").write_text(text)
+            with self.assertRaises(config.ConfigError):
+                config.load_release(d)
 
     def test_tasks_come_out_in_due_order(self):
         tasks = config.bind_tasks(self.catalog, load())

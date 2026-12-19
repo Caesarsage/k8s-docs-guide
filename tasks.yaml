@@ -1,0 +1,633 @@
+# Task catalog: every Release Docs task from the final release notes to after the release.
+# Release-agnostic: per-release values come from releases/vX.Y/release.yaml and discovery.
+#
+# Fields
+#   id        stable key; ticks in the Tracking issue are kept by it (don't rename lightly)
+#   title     short, imperative
+#   due       Due offset from release day R: R, R-2, R+14, "R-2 AoE", "R-1 cut-24h"
+#   owner     roster key or role (lead, shadow, chair, branch-manager, release-manager, comms)
+#   reviewer  optional, same forms
+#   handbook  official SIG Release handbook section (linked first)
+#   guide     this site's Guide section (linked second)
+#   notes     Markdown shown above the commands
+#   commands  shell, paste-ready; never run by the generator
+#   drafts    paste-ready messages; kind: slack (cc line + "Thank you!" added), dm, github, agenda
+#   detect    name of a Detection in gen/discover.py
+#
+# Template values: {{release}} {{prev}} {{next}} {{minor}} {{archived}} {{r_long}} {{r_short}}
+# {{freeze_long}} {{cut_utc}} {{blog_url}} {{lead.gh}} {{people.<key>.gh}} {{facts.<name>...}}
+
+handbook: https://github.com/kubernetes/sig-release/blob/master/release-team/role-handbooks/docs/Release-Timeline.md
+
+tasks:
+
+# --- Before the release ------------------------------------------------------------------------
+
+- id: maintainer-access
+  title: Get temporary `website-maintainers` access
+  due: R-7
+  owner: lead
+  handbook: "#request-for-temporary-write-access-to-the-website-repo"
+  guide: guide/release-week.md#the-day-before-r1
+  notes: |
+    Needed to create `release-{{prev}}`, merge during the freeze and push the snapshot tags.
+    Open a PR to `kubernetes/org` adding yourself to `website-maintainers`; a SIG Docs chair approves.
+    Then make pushing to upstream an explicit choice:
+  commands: |
+    git -C ~/path/to/website remote set-url --push upstream no_push
+
+- id: rc0-notes
+  title: Merge the rc.0 release notes
+  due: R-7
+  owner: shadow
+  reviewer: lead
+  handbook: "#begin-generating-release-notes"
+  guide: guide/release-notes-walkthrough.md
+  notes: |
+    Generated with `krel release-notes` from the rc.0 tag. See the walkthrough for the full run.
+
+- id: final-notes-pr
+  title: "Final release notes PR open; style pass; post in #chairs-and-techleads"
+  due: R-6
+  owner: lead
+  handbook: "#late-steps-weeks-9-11---prep-for-the-release"
+  guide: guide/release-week.md#final-release-notes-lead
+  detect: final_notes_open
+  notes: |
+    Build from the latest rc tag (no `v{{release}}.0` tag exists yet), fold in missed notes by hand,
+    and read every note against the release-notes style guide.
+  commands: |
+    unset GITHUB_TOKEN; export GITHUB_TOKEN=$(gh auth token)
+    krel release-notes --create-draft-pr --tag v{{release}}.0-rc.1
+    # Notes krel misses (merged into release-{{release}} via "Merge remote-tracking branch"):
+    git -C $TMPDIR/k8s log --oneline v{{release}}.0-rc.1...origin/release-{{release}}
+  drafts:
+    - kind: slack
+      to: "#chairs-and-techleads"
+      body: |
+        Hello SIG Chairs and Tech Leads :wave:
+
+        The draft v{{release}} release notes are ready for review: {{facts.final_notes_pr.url}}
+
+        Please review the notes for your SIG and leave suggestions on the PR by {{notes_review_by}}. The final notes merge by {{notes_merge_by}}.
+
+- id: sunset-prs
+  title: Open the four `hugo.toml` sunset PRs (all on hold)
+  due: R-5
+  owner: shadow
+  reviewer: lead
+  handbook: "#update-the-site-configuration-files-for-previous-releases"
+  guide: guide/release-week.md#the-four-hugotoml-sunset-prs
+  detect: sunset_open
+  notes: |
+    One PR per archive branch so each archive site ({{archived}}) says "v{{release}} is latest".
+    The v{{prev}} one opens against `main` and is retargeted to `release-{{prev}}` on R−1.
+    Use the versioned URL for every entry except v{{release}}; v{{dropped}} drops off.
+    Titles: `Updates v1.N hugo.toml for release v{{release}}`. Body:
+    `This PR updates the hugo.toml for v1.N ahead of the v{{release}} release.` then `/hold for v{{release}} release day`.
+  commands: |
+    # Latest patch tag of each archived minor:
+    for v in {{archived}}; do v=${v%,}; gh api repos/kubernetes/kubernetes/git/matching-refs/tags/v$v. --jq '.[].ref' | sed 's#refs/tags/##' | sort -V | tail -1; done
+
+- id: dev-patch-fix
+  title: Update patch versions in `dev-{{release}}`'s `hugo.toml`
+  due: R-5
+  owner: shadow
+  handbook: "#update-the-site-configuration-files-for-future-release"
+  guide: guide/release-week.md#patch-versions-on-dev-n
+  notes: |
+    One PR to `dev-{{release}}` changing only the `githubbranch` patch values in `[[params.versions]]`
+    to the latest tags. Title: "Update patch versions in hugo.toml for v{{release}}".
+  commands: |
+    gh api repos/kubernetes/website/contents/hugo.toml?ref=dev-{{release}} --jq .content | base64 -d | grep -A2 '^version = "v'
+
+- id: schedule-pr
+  title: "`schedule.yaml` PR on `dev-{{release}}` (Release Manager `/lgtm`)"
+  due: R-5
+  owner: shadow
+  reviewer: release-manager
+  handbook: "#update-releases-page-the-week-before-the-release"
+  guide: guide/release-week.md#scheduleyaml
+  detect: schedule_open
+  notes: |
+    Add v{{release}} as the first entry in `data/releases/schedule.yaml`, by hand. Title
+    "Add v{{release}} to release schedule". Rules: `targetDate` = 2nd Tuesday of the month after
+    release; `cherryPickDeadline` = the Friday before; `endOfLifeDate` = the 28th, 14 months after
+    the release month; `maintenanceModeStartDate` = 2 months before EOL. Tag
+    `@kubernetes/release-managers` to confirm the dates.
+  drafts:
+    - kind: github
+      to: the schedule.yaml PR
+      body: |
+        cc @kubernetes/release-managers please lgtm the dates.
+
+        /hold for v{{release}} release day
+
+- id: cut-time
+  title: Get the release cut time from the Branch Manager
+  due: R-5
+  owner: lead
+  handbook: "#coordinate-with-branch-release-management"
+  guide: guide/release-week.md#the-week-at-a-glance
+  detect: cut
+  notes: |
+    The freeze is 24h before the cut. Put the answer in `cut_utc` in release.yaml.
+  drafts:
+    - kind: dm
+      to: the Branch Manager
+      body: |
+        Hi :wave: What time (UTC) is the v{{release}}.0 cut planned for on {{r_long}}? We freeze kubernetes/website 24h before it. Thank you!
+
+- id: kubeadm-confirm
+  title: "kubeadm docs confirmation in #sig-cluster-lifecycle"
+  due: R-5
+  owner: shadow
+  handbook: "#verify-sig-cluster-lifecycle-kubeadm-documentation"
+  guide: guide/release-week.md#messages-to-send
+  drafts:
+    - kind: slack
+      to: "#sig-cluster-lifecycle"
+      body: |
+        Hi #sig-cluster-lifecycle :wave: v{{release}} Release Docs team here. Can someone confirm that all kubeadm documentation (upgrade guides, installation docs, changes) is in place for the v{{release}} release on {{r_long}}?
+
+- id: release-day-poc
+  title: Release-day contact from SIG Docs (Netlify, branch creation, merges)
+  due: R-5
+  owner: lead
+  handbook: "#coordinate-with-sig-docs-for-release-day-support"
+  guide: guide/release-week.md#release-day-r
+  drafts:
+    - kind: slack
+      to: "#sig-docs"
+      body: |
+        Hi SIG Docs leads :wave: v{{release}} releases on {{r_long}}. Could a chair be our release-day contact for the Netlify site for v{{prev}}, creating `release-{{prev}}`, and the hand merges during the freeze?
+
+- id: milestone-review
+  title: "Milestone review: list what's still on {{release}}"
+  due: R-2
+  owner: shadow
+  reviewer: lead
+  handbook: "#review-milestone"
+  guide: guide/release-week.md#clear-the-milestone
+  notes: |
+    One line per open PR: what it is and whether it's ready. Exclude blogs (Comms). The Lead decides what moves out.
+  commands: |
+    gh pr list -R kubernetes/website --search 'milestone:{{release}}' --state open
+    gh pr list -R kubernetes/website --base dev-{{release}} --state open
+
+- id: localization-notice
+  title: Localization discussion comment with freeze and release dates
+  due: R-2
+  owner: lead
+  handbook: "#inform-localization-teams"
+  guide: guide/release-week.md#messages-to-send
+  drafts:
+    - kind: github
+      to: the localization discussion from the start of the cycle
+      body: |
+        Hello localization team leads! :wave:
+
+        No action needed from you, but a heads-up: the kubernetes/website repo will be frozen from {{freeze_long}}, for the v{{release}} release on {{r_long}}.
+
+        Let me know if I can help with anything. Thanks!
+
+- id: sig-docs-freeze-notice
+  title: "#sig-docs freeze heads-up"
+  due: R-2
+  owner: lead
+  handbook: "#freeze-kubernetes-website"
+  guide: guide/release-week.md#keep-people-informed
+  drafts:
+    - kind: slack
+      to: "#sig-docs"
+      body: |
+        :loudspeaker: *Notice from the v{{release}} Release Docs team*
+
+        Hi #sig-docs team :wave: heads-up: kubernetes/website will be frozen from {{freeze_long}}, for the v{{release}} release on {{r_long}}. No PRs will merge during the freeze. We'll post here again once the release is out and the repo is unfrozen.
+
+- id: final-notes-merged
+  title: Final release notes merged
+  due: R-2 AoE
+  owner: lead
+  handbook: "#publish-final-release-notes"
+  guide: guide/release-week.md#final-release-notes-lead
+  detect: final_notes_merged
+  notes: |
+    Later than this and kubernetes/kubernetes ships a stale CHANGELOG. Accepted suggestions must be
+    mirrored into the JSON and MD drafts, and must not carry reviewer notes into the YAML maps
+    (`krel release-notes validate` fails).
+
+- id: status-update
+  title: Release team meeting status update
+  due: R-2
+  owner: lead
+  handbook: "#attend-meetings--slack-updates"
+  guide: guide/release-week.md#keep-people-informed
+  drafts:
+    - kind: agenda
+      to: the Release Team meeting agenda, under Docs
+      body: |
+        Current Status: Green
+        Final release notes: {{facts.final_notes_pr.url}}
+        Integration PR: {{facts.integration_pr.url}}
+        Sunset PRs and schedule.yaml open, on hold until release day
+        Freeze: kubernetes/website freezes {{freeze_long}}
+
+# --- Day before the release (R-1) --------------------------------------------------------------
+
+- id: freeze
+  title: Freeze `kubernetes/website`
+  due: R-1 cut-24h
+  owner: lead
+  handbook: "#freeze-kubernetes-website"
+  guide: guide/release-week.md#the-day-before-r1
+  detect: freeze
+  notes: |
+    Add the label with `--label` (or the Labels gear in the UI). A `/label tide/merge-blocker`
+    comment is ignored: the label isn't in prow's allowed list. Use single quotes in zsh: `!` in
+    double quotes triggers history expansion.
+  commands: |
+    gh issue create -R kubernetes/website --title 'Freeze k/website for Kubernetes v{{release}} release' \
+      --label tide/merge-blocker --label sig/release --milestone {{release}} \
+      --body 'This issue freezes the k/website repository for the Kubernetes v{{release}} release.
+
+    The release is scheduled for {{r_long}}, and no PRs are allowed to merge until the release PR has successfully merged.
+
+    cc: v{{release}} Docs Team: {{team_gh}}'
+  drafts:
+    - kind: slack
+      to: "#release-docs, #sig-docs, #sig-release, #kubernetes-contributors"
+      body: |
+        :loudspeaker: *Notice from the v{{release}} Release Docs team*
+
+        Hi all :wave: kubernetes/website is now frozen for the v{{release}} release on {{r_long}}: {{facts.freeze_issue.url}}
+        No PRs will merge until the release docs are published. We'll post here again once the repo is unfrozen.
+
+- id: release-branch
+  title: Create `release-{{prev}}`; chair creates its Netlify site
+  due: R-1
+  owner: lead
+  helpers: [chair]
+  handbook: "#create-the-release-branch"
+  guide: guide/release-week.md#the-day-before-r1
+  detect: release_branch
+  commands: |
+    gh api repos/kubernetes/website/branches/release-{{prev}} --jq .name   # must 404 (no stale branch)
+    MAIN=$(gh api repos/kubernetes/website/git/ref/heads/main --jq .object.sha)
+    gh api -X POST repos/kubernetes/website/git/refs -f ref=refs/heads/release-{{prev}} -f sha=$MAIN
+  drafts:
+    - kind: dm
+      to: a SIG Docs chair
+      body: |
+        Hi :wave: `release-{{prev}}` is created. Could you set up the Netlify site for it at https://v{{prev_dash}}.docs.kubernetes.io/ ? Thank you!
+
+- id: sync
+  title: Sync `main` into `dev-{{release}}` and `release-{{prev}}`; record the `release-{{prev}}` hash
+  due: R-1
+  owner: lead
+  handbook: "#merge-main"
+  guide: guide/release-week.md#the-day-before-r1
+  detect: sync
+  notes: |
+    After the freeze, so nothing lands on `main` afterwards. `dev-{{release}}` is protected, so the sync
+    is a PR from your fork, merged by hand with a merge commit (tide is blocked). A `release-{{prev}}`
+    just created from `main` needs no merge.
+    Recorded `release-{{prev}}` hash: `{{facts.prev_release_hash}}`
+  commands: |
+    DEV=$(gh api repos/kubernetes/website/git/ref/heads/dev-{{release}} --jq .object.sha)
+    MAIN=$(gh api repos/kubernetes/website/git/ref/heads/main --jq .object.sha)
+    B=merged-main-dev-{{release}}-$(date +%Y%m%d)
+    gh api -X POST repos/{{lead.gh}}/website/git/refs -f ref=refs/heads/$B -f sha=$DEV
+    gh api -X POST repos/{{lead.gh}}/website/merges -f base=$B -f head=$MAIN -f commit_message="Merge branch 'main' into dev-{{release}}"
+    gh pr create -R kubernetes/website --base dev-{{release}} --head {{lead.gh}}:$B --title "Merge main branch into dev-{{release}}" --body "Final branch sync before the v{{release}} release."
+    gh api repos/kubernetes/website/compare/main...release-{{prev}} --jq '"release-{{prev}} behind main by \(.behind_by)"'
+    gh api repos/kubernetes/website/git/ref/heads/release-{{prev}} --jq .object.sha   # record this
+
+- id: retarget-sunset
+  title: Retarget the v{{prev}} sunset PR to `release-{{prev}}`
+  due: R-1
+  owner: shadow
+  handbook: "#update-the-site-configuration-files-for-previous-releases"
+  guide: guide/release-week.md#the-four-hugotoml-sunset-prs
+  detect: retarget
+  commands: |
+    gh pr edit <v{{prev}} sunset PR> -R kubernetes/website --base release-{{prev}}
+
+- id: reviews
+  title: "`lgtm` + `approved` on the integration, sunset and `schedule.yaml` PRs"
+  due: R-1
+  owner: lead
+  helpers: [shadow]
+  handbook: "#get-approvals-for-open-prs"
+  guide: guide/release-week.md#the-day-before-r1
+  detect: reviews
+  notes: |
+    The integration PR is the Lead's own, so a SIG Docs approver must `/lgtm` and `/approve` it.
+
+# --- Release day (R) ---------------------------------------------------------------------------
+
+- id: integration-merge
+  title: Merge the integration PR after the cut; record the hash
+  due: R
+  owner: lead
+  helpers: [chair]
+  handbook: "#merge-the-integration-branch"
+  guide: guide/release-week.md#release-day-r
+  detect: integration_merged
+  notes: |
+    Wait for the `v{{release}}.0` tag. Merge commit, keep `dev-{{release}}`. Tide is blocked by the
+    freeze, so the Lead or a SIG Docs lead merges by hand. GitHub records who merged it.
+    Merge hash: `{{facts.integration_pr.merge_sha}}`
+  commands: |
+    gh api repos/kubernetes/kubernetes/git/ref/tags/v{{release}}.0 --jq .object.sha
+    gh pr comment {{facts.integration_pr.number}} -R kubernetes/website --body "/hold cancel"
+    gh pr merge {{facts.integration_pr.number}} -R kubernetes/website --merge
+    gh pr view {{facts.integration_pr.number}} -R kubernetes/website --json mergeCommit --jq .mergeCommit.oid
+
+- id: snapshot-tags
+  title: Snapshot tags and GitHub release
+  due: R
+  owner: lead
+  handbook: "#create-release-with-tag"
+  guide: guide/release-week.md#release-day-r
+  detect: tags
+  notes: |
+    Needs only the two hashes, so it can run while Netlify builds. Push only the two named tags.
+  commands: |
+    git fetch upstream --tags
+    git tag -a snapshot-final-v{{prev}} {{facts.prev_release_hash}} -m "Release {{prev}} final snapshot"
+    git tag -a snapshot-initial-v{{release}} {{facts.integration_pr.merge_sha}} -m "Release {{release}} initial snapshot"
+    git push https://github.com/kubernetes/website.git snapshot-final-v{{prev}} snapshot-initial-v{{release}}
+    gh release create snapshot-initial-v{{release}} -R kubernetes/website \
+      --title "snapshot-initial-v{{release}}: Release {{release}}" --notes "Release {{release}} initial snapshot" --latest
+
+- id: live-site-check
+  title: Live-site check on kubernetes.io
+  due: R
+  owner: shadow
+  reviewer: lead
+  handbook: "#merge-the-integration-branch"
+  guide: guide/release-week.md#release-day-r
+  notes: |
+    After the Netlify deploy shows Published. Report ✅ or ❌ for each:
+
+    - Version dropdown: v{{release}} latest; v{{prev}} links to `v{{prev_dash}}.docs.kubernetes.io`
+    - <https://kubernetes.io/docs/home/supported-doc-versions/> lists v{{release}}
+    - <https://kubernetes.io/docs/reference/> opens
+    - A few new {{release}} pages load; the nav and search work
+    - <https://kubernetes.io/releases/{{release}}/> heading shows the release theme, not a placeholder
+  drafts:
+    - kind: slack
+      to: "#release-docs"
+      body: |
+        Hi team :wave: the integration PR is merged ({{facts.integration_pr.merge_sha}}). Once the Netlify deploy is published, please do the live-site check on https://kubernetes.io and report anything broken here.
+
+- id: follow-up-merges
+  title: Merge `schedule.yaml` and the four sunset PRs
+  due: R
+  owner: lead
+  helpers: [chair]
+  handbook: "#update-the-site-configuration-files-for-previous-releases"
+  guide: guide/release-week.md#release-day-r
+  detect: sunset_merged
+  notes: |
+    After the live-site check. The `schedule.yaml` PR targets `dev-{{release}}`, which is already merged
+    into `main`: retarget it to `main` first. Then check each archive site shows v{{release}} as latest.
+  commands: |
+    gh pr edit {{facts.schedule_pr.number}} -R kubernetes/website --base main
+    for n in {{facts.schedule_pr.number}} <sunset PR numbers>; do gh pr comment $n -R kubernetes/website --body "/hold cancel"; gh pr merge $n -R kubernetes/website --merge; done
+
+- id: unfreeze
+  title: Unfreeze `kubernetes/website`
+  due: R
+  owner: lead
+  handbook: "#unfreeze-kubernetes-website"
+  guide: guide/release-week.md#release-day-r
+  detect: unfreeze
+  notes: |
+    Remove the label, then close, as the v{{prev}} lead did. Single quotes: `!` breaks zsh double quotes.
+  commands: |
+    gh issue edit {{facts.freeze_issue.number}} -R kubernetes/website --remove-label tide/merge-blocker
+    gh issue close {{facts.freeze_issue.number}} -R kubernetes/website --comment 'v{{release}} is released and the docs are live. Unfreezing k/website. Thank you!'
+
+- id: close-milestone
+  title: Close the {{release}} milestone (never delete)
+  due: R
+  owner: lead
+  handbook: "#close-the-future-release-milestone"
+  guide: guide/release-week.md#release-day-r
+  detect: milestone_closed
+  notes: |
+    Move leftovers (often Comms blog PRs; ask Comms first) to {{next}}, then close.
+  commands: |
+    gh pr list -R kubernetes/website --search 'milestone:{{release}}' --state open
+    gh api -X PATCH repos/kubernetes/website/milestones/{{facts.milestone.number}} -f state=closed
+
+- id: unfreeze-notice
+  title: Unfreeze notice and release-team update
+  due: R
+  owner: lead
+  handbook: "#unfreeze-kubernetes-website"
+  guide: guide/release-week.md#keep-people-informed
+  drafts:
+    - kind: slack
+      to: "#release-docs, #sig-docs, #sig-release, #kubernetes-contributors"
+      body: |
+        :loudspeaker: *Notice from the v{{release}} Release Docs team*
+
+        Hi all :wave: Kubernetes v{{release}} is released and the docs are live at https://kubernetes.io. kubernetes/website is now unfrozen and PRs can merge again.
+
+        • Release blog: {{blog_url}}
+        • Changelog: https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-{{release}}.md
+
+        A big thank you to everyone who wrote, reviewed and merged docs this cycle: KEP authors, SIG Docs reviewers and approvers, SIG leads, localization teams, and the whole v{{release}} Release Team :tada:
+    - kind: slack
+      to: "#sig-release"
+      body: |
+        v{{release}} docs are live at https://kubernetes.io. Integration PR merged: {{facts.integration_pr.url}} ({{facts.integration_pr.merge_sha}}). Snapshot release: https://github.com/kubernetes/website/releases/tag/snapshot-initial-v{{release}}
+
+# --- After the release -------------------------------------------------------------------------
+
+- id: dev-next
+  title: Create `dev-{{next}}` (tracking commit) and the {{next}} milestone
+  due: R
+  owner: lead
+  handbook: "#create-the-dev-future-future-branch"
+  guide: guide/release-week.md#after-the-release
+  detect: dev_next
+  notes: |
+    Leave opening the {{next}} integration PR to the next Lead. Use straight quotes; curly quotes break the commit.
+  commands: |
+    MAIN=$(gh api repos/kubernetes/website/git/ref/heads/main --jq .object.sha)
+    gh api -X POST repos/kubernetes/website/git/refs -f ref=refs/heads/dev-{{next}} -f sha=$MAIN
+    git fetch upstream dev-{{next}} && git checkout -B dev-{{next}} upstream/dev-{{next}}
+    git commit --allow-empty -m "Tracking commit for v{{next}} docs"
+    git push upstream dev-{{next}}
+    gh api -X POST repos/kubernetes/website/milestones -f title={{next}}
+
+- id: milestone-applier
+  title: Prow milestone applier PR for `dev-{{next}}`
+  due: R
+  owner: lead
+  handbook: "#modify-prow-config-file"
+  guide: guide/release-week.md#after-the-release
+  detect: applier
+  notes: |
+    One line in `config/prow/plugins.yaml` under `milestone_applier` → `kubernetes/website`:
+    `dev-{{release}}: {{release}}` becomes `dev-{{next}}: {{next}}`. Branch from upstream `master`.
+  commands: |
+    git fetch https://github.com/kubernetes/test-infra.git master && git checkout -b website-dev-{{next}}-milestone FETCH_HEAD
+    sed -i '' 's/^    dev-{{release}}: {{release}}$/    dev-{{next}}: {{next}}/' config/prow/plugins.yaml && git diff
+    git commit -am "Update milestone applier for k/website dev-{{next}} branch" && git push -u origin website-dev-{{next}}-milestone
+    gh pr create -R kubernetes/test-infra --head {{lead.gh}}:website-dev-{{next}}-milestone --title "Update milestone applier for k/website dev-{{next}} branch" --body "/hold for review from @kubernetes/sig-docs-leads"
+
+- id: vnext-netlify
+  title: Point the vnext Netlify site at `dev-{{next}}`
+  due: R+1
+  owner: chair
+  handbook: "#update-netlify-1"
+  guide: guide/release-week.md#after-the-release
+  drafts:
+    - kind: dm
+      to: a SIG Docs chair
+      body: |
+        Hi :wave: `dev-{{next}}` is created. Could you point the kubernetes-io-vnext-staging Netlify site at it? Thank you!
+
+- id: update-slack
+  title: "Announce `dev-{{next}}` is open in #sig-docs"
+  due: R+1
+  owner: lead
+  handbook: "#update-slack"
+  guide: guide/release-week.md#after-the-release
+  drafts:
+    - kind: slack
+      to: "#sig-docs"
+      body: |
+        Hi #sig-docs :wave: `dev-{{next}}` is open for v{{next}} feature docs. PRs against it get the {{next}} milestone automatically.
+
+- id: reassign
+  title: Reassign issues and PRs that missed the release to the next Lead
+  due: R+1
+  owner: lead
+  handbook: "#reassign-issues"
+  guide: guide/release-week.md#after-the-release
+  commands: |
+    gh pr list -R kubernetes/website --search 'milestone:{{release}}' --state open
+    gh pr edit <n> -R kubernetes/website --milestone {{next}}
+
+- id: ref-docs-api
+  title: "Reference docs: Kubernetes API (HTML + Markdown)"
+  due: R+1
+  owner: shadow
+  reviewer: lead
+  guide: guide/reference-docs.md
+  detect: release_tag
+  notes: |
+    Needs only a `v{{release}}.0` checkout (it reads the OpenAPI spec), so it can start right after the
+    release. `K8S_RELEASE={{release}}.0`, PRs against `main`. Use {{release}} everywhere, even where
+    the generation guide shows {{next}}.
+
+- id: ref-docs-components
+  title: "Reference docs: components, kubectl, kubeadm"
+  due: R+1
+  owner: shadow
+  reviewer: lead
+  guide: guide/reference-docs.md
+  detect: modules
+  notes: |
+    Waits for the `v0.{{minor}}.0` Go module tags (a few hours after the release). `make update-mod`
+    bumps `gen-compdocs` and `genref` together: keep only `gen-compdocs/go.mod` and `go.sum` in this PR.
+    One reference-docs PR, then three website PRs (components, kubectl, kubeadm) held behind it.
+  commands: |
+    K8S_RELEASE={{release}}.0
+    git ls-remote --tags https://github.com/kubernetes/api.git "v0.${K8S_RELEASE#*.}"   # empty = wait
+    make update-mod && git checkout -- genref/go.mod genref/go.sum
+
+- id: ref-docs-config
+  title: "Reference docs: configuration API (`genref`)"
+  due: R+1
+  owner: lead
+  guide: guide/reference-docs.md
+  detect: modules
+  notes: |
+    Waits for the module tags too. Bump `k8s.io/*` to `v0.{{minor}}.0` in `genref/go.mod`, the API link
+    to v{{release}} in `genref/config.yaml`, and add any new config API versions: run the generation
+    guide's "Check for new API versions" script (under `bash`, not `zsh`). Preview with
+    `make container-serve segments=en` in the website repo.
+
+- id: changelog-fix
+  title: Check for release notes fixes merged after the cut; update the published CHANGELOG
+  due: R+1
+  owner: lead
+  reviewer: release-manager
+  guide: guide/release-notes.md#9-the-final-review--lead-only
+  notes: |
+    `krel` writes `CHANGELOG-{{release}}.md` in `kubernetes/kubernetes` at the cut, and nothing
+    regenerates the `v{{release}}.0` section afterwards. If a release notes PR merged in
+    `kubernetes/sig-release` after the cut, make the same change by hand in
+    `CHANGELOG/CHANGELOG-{{release}}.md` and open a PR against `master`. A Release Manager approves it.
+    Nothing merged after the cut: tick this and move on.
+  commands: |
+    gh pr list -R kubernetes/sig-release --state merged --search 'merged:>={{r_iso}} release notes {{release}}'
+  drafts:
+    - kind: slack
+      to: "#sig-release"
+      body: |
+        Hi SIG Release :wave:
+
+        A release notes fix merged after the v{{release}}.0 cut: <sig-release PR URL>. <One line on what it changes.>
+
+        Since v{{release}}.0 has already shipped, I've opened <kubernetes/kubernetes PR URL> to update the published CHANGELOG-{{release}}.md to match. It needs a Release Manager to approve.
+
+- id: shadow-evaluations
+  title: Fill in the shadow evaluation form
+  due: R+7
+  owner: lead
+  guide: guide/release-week.md#after-the-release
+  notes: |
+    The Release Lead sends the form after the release. One entry per shadow: readiness (ready to lead,
+    ready for another shadowing term, not ready), achievements, problems. Include shadows who left
+    partway, with the date of last contact.
+
+- id: nominate-successor
+  title: Nominate the v{{next}} Docs Lead
+  due: R+7
+  owner: lead
+  handbook: "#nominate-a-docs-lead-for-the-next-release"
+  guide: guide/release-week.md#after-the-release
+  notes: |
+    Confirm privately with the nominee first, and agree it with the subproject leads and the Release
+    Lead. Then comment on the "Assemble Kubernetes v{{next}} Release Team" issue in
+    `kubernetes/sig-release`, after the Release Lead has posted theirs. Sub-team leads post in any order.
+  commands: |
+    gh issue list -R kubernetes/sig-release --search 'Assemble Kubernetes v{{next}} Release Team in:title'
+  drafts:
+    - kind: github
+      to: the "Assemble Kubernetes v{{next}} Release Team" issue
+      body: |
+        <Thanks to the shadows, SIG Docs leads, the Release Lead team and fellow sub-team leads.>
+
+        For the cycle ahead, I'm nominating **@<handle>** as Docs Lead for v{{next}}.
+
+        <Two or three sentences: how many cycles they have shadowed, what they owned this cycle, and why they are ready.>
+
+- id: clean-up-access
+  title: "Clean up access: `website-maintainers`, `sig-docs-en-owners`, shadows"
+  due: R+14
+  owner: lead
+  handbook: "#clean-up-access"
+  guide: guide/release-week.md#after-the-release
+
+- id: handbook-fixes
+  title: Handbook and Guide fixes from this cycle
+  due: R+14
+  owner: lead
+  handbook: "#review--updates"
+  guide: guide/release-week.md#after-the-release
+
+- id: retro
+  title: Retro and transition call with the {{next}} Lead
+  due: R+14
+  owner: lead
+  handbook: "#transition-to-the-next-lead"
+  guide: guide/release-week.md#after-the-release

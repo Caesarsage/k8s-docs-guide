@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+
+# Built by build.sh (the workflow builds and deploys them). Hand-written pages stay tracked.
+/index.html
+/guide/*.html
+/releases/*/*.html
+!/releases/*/index.html
+!/releases/*/slides.html
+
+# Generated on every build from tasks.yaml and release.yaml.
+/assets/new-release.json
+/releases/*/plan-generated.md

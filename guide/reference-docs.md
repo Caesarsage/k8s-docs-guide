@@ -9,16 +9,11 @@ Six reference sets, three generators, nine pull requests, and a window that open
 Docs Freeze. I've run this alone for the last two cycles; this cycle it gets split across the three
 buddy pairs.
 
-**The authoritative process is my own page**, [Generating Reference Documentation for a
-Release](https://github.com/kubernetes/website/pull/57160) — `kubernetes/website#57160`, still open,
-502 lines, part of umbrella [#56385](https://github.com/kubernetes/website/issues/56385). Every
+**The authoritative process is the published page**, [Generating Reference Documentation for a
+Release](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/). Every
 command lives there. **This file does not repeat it.** What it adds is the four things the page
 deliberately doesn't carry: *when* in the cycle, *who* does which set, what to rehearse, and the
 gotchas that only show up on a real machine.
-
-> **Before the pairs start:** #57160 needs to be merged, or shadows are working from an unmerged
-> diff. If it hasn't landed by **Fri 30 Oct**, either chase a review or send them the PR's Netlify
-> preview link. Don't have five people reading a raw diff.
 
 ---
 
@@ -141,6 +136,26 @@ not a hang.
 
 **Keep the temp checkout when debugging:** `KEEP_TMP=1 make updateapispec-enums-from-source`.
 
+**Bump the Go modules with `make update-mod`.** It replaces the page's manual `go get` steps and
+bumps `gen-compdocs` and `genref` together. When two people split those sets, each keeps only their
+own generator's `go.mod` and `go.sum`:
+
+```shell
+make update-mod
+git checkout -- genref/go.mod genref/go.sum          # the gen-compdocs owner
+git checkout -- gen-compdocs/go.mod gen-compdocs/go.sum   # the genref owner
+```
+
+**Preview with one language.** `make container-serve` in the website repo builds every language
+into a tmpfs inside the container and fails with `no space left on device`. It isn't your disk:
+
+```shell
+make container-serve segments=en
+```
+
+**Run the page's shell snippets under `bash`.** In `zsh`, `read -r pkg path` overwrites `PATH`
+(`path` is tied to it) and unquoted variables don't word-split, so a `for m in $mods` loop runs once.
+
 **Confirmed present on my machine** (2 Sep): all three repos, the symlink, `hack/verify-enum-swagger.sh`,
 every `make` target the page names, and `jq`/`curl`/`openssl`/`go`/`make`. `gen-apidocs/config/`
 currently ends at `v1_36`, so `v1_37` and `v1_38` both get created this cycle.
@@ -171,6 +186,7 @@ directories in the source. Run it during the **rehearsal**, not in December:
 
 ```shell
 cd <rdocs-base>/genref && go mod download
+bash   # the loop uses `read -r pkg path`, which breaks zsh
 # ...the awk/find loop from the page's "Check for new API versions" section
 ```
 
@@ -197,6 +213,8 @@ Two known bugs, so nobody re-investigates them:
 |---|---|---|
 | Literal `*` in prose instead of a bullet list — *"X binds together: * a * b * c"* | `fmtRawDoc` in `apimachinery/pkg/runtime/swagger_doc_generator.go` joins multi-line Go doc comments with a space, dropping the newlines before swagger is written | **Upstream in k/k.** Don't try to re-inject newlines downstream — too many false positives (`"matches: foo *bar* baz"`, globs, multiplication). Visible on production today. |
 | Resource name appears twice — `<h1>` from frontmatter, `<h2>` from the body | `gen-apidocs/generators/templates/resource.tmpl` always emits `## {{.Title}}` for the root section, but Docsy already renders the title | **In reference-docs.** Special-case the first section to emit only `<a name="...">`, preserving the anchor. Sub-sections keep `##`. Small template edit. |
+
+| kubeadm pages gain flags that aren't kubeadm's, such as `--storage-driver-*` | `gen-compdocs` builds every component into one binary, so the process-wide Go flag set holds cadvisor's flags from the kubelet import; adding that whole set to kubeadm leaks them | **In reference-docs**, fixed in v1.38 ([#482](https://github.com/kubernetes-sigs/reference-docs/pull/482)): only `--v` and `--vmodule` are added. If a kubeadm page gains an unfamiliar flag, look there first. |
 
 **And the hard rule:** never hand-edit a generated page. The next release overwrites it. Fix it
 upstream in k/k, or in the generator.
@@ -231,6 +249,10 @@ Regenerated the kubectl reference for v1.38.0.
 - Generator changes: kubernetes-sigs/reference-docs#<pull request>
 - Generated files only, with no hand edits
 ```
+
+Website PR titles come from the table at the end of the page, for example "Update the kubeadm
+reference for v1.38". Put `/hold` in a comment, not only in the description: Prow doesn't pick it
+up from a description edited after the PR is created.
 
 For the two API sets, add how the swagger was produced — *generated from source with
 `OpenAPIEnums=true`*, or copied from a clone. The generated output doesn't reveal which, and it

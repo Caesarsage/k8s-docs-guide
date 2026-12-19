@@ -9,6 +9,16 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
+# Release plans: releases/<v>/release.yaml + tasks.yaml -> releases/<v>/<plan_file>.
+# GEN_FLAGS="--discover" adds GitHub facts; the workflow also passes --write-issue.
+if compgen -G "releases/*/release.yaml" >/dev/null; then
+  py=python3
+  [ -x .venv/bin/python ] && py=.venv/bin/python
+  # shellcheck disable=SC2086
+  "$py" -m gen render ${GEN_FLAGS:-}
+  "$py" -m gen form-data
+fi
+
 render() { # <md> <root> <eyebrow>
   local md=$1 root=$2 eyebrow=$3
   local out="${md%.md}.html"

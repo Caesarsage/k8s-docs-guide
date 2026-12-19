@@ -1,0 +1,36 @@
+# Release config for v1.38, written after the fact as the generator's test case.
+# The hand-written plan.md stays as the archive; the generated page is plan-generated.md.
+
+release: "1.38"
+release_date: 2026-12-16
+cut_utc: "16:00"
+tracking_repo: Caesarsage/k8s-docs-guide
+plan_file: plan-generated.md
+
+people:
+  lead:      {gh: Caesarsage, slack: "Destiny Erhabor", role: lead}
+  chielo:    {gh: ChieloChi, slack: Chielo, role: shadow}
+  anshuman:  {gh: AnshumanTripathi, slack: anshuman, role: shadow}
+  yashasvi:  {gh: yashasvimisra2798, slack: "Yashasvi Misra", role: shadow}
+  subhasmita: {gh: whtssub, slack: subhasmita, role: shadow}
+  kat:       {gh: katcosgrove, slack: "Kat Cosgrove", role: chair}
+  agus:      {gh: aibarbetta, slack: "Agus Barbetta", role: branch-manager}
+
+assign:
+  rc0-notes: anshuman
+  sunset-prs: chielo
+  dev-patch-fix: chielo
+  schedule-pr: anshuman
+  kubeadm-confirm: subhasmita
+  milestone-review: anshuman
+  retarget-sunset: chielo
+  reviews: {owner: lead, helpers: [chielo]}
+  live-site-check: {owner: yashasvi, helpers: [subhasmita]}
+  ref-docs-api: {owner: chielo, reviewer: yashasvi}
+  ref-docs-components: {owner: anshuman, reviewer: subhasmita}
+  ref-docs-config: {owner: lead, reviewer: anshuman}
+
+skip: []
+
+facts:
+  final_notes_pr: 3157

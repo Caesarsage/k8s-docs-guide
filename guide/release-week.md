@@ -191,6 +191,11 @@ Don't start until the release is cut.
   [release-generation guide](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/).
   That guide's examples are written as "current version + 1", so after release day they show N+1:
   use N everywhere.
+- **Late release notes fixes:** if a release notes PR merged after the cut, make the same change by
+  hand in `CHANGELOG/CHANGELOG-N.md` in `kubernetes/kubernetes`. A Release Manager approves it.
+- **Shadow evaluations:** fill in the form the Release Lead sends, one entry per shadow.
+- **Nominate the next lead:** confirm with the nominee, then comment on the "Assemble Kubernetes
+  vN+1 Release Team" issue in `kubernetes/sig-release` once the Release Lead has posted theirs.
 - Retro with SIG Docs, handbook updates, transition call with the next lead.
 
 ## Keep people informed

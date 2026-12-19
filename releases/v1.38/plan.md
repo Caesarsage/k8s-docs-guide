@@ -57,21 +57,21 @@ Recheck on 15 Dec in case another patch ships. The four sunset PRs need the same
 | Done | Task                                                                                                                                 | Owner                                  |
 | :--: | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
 | [x]  | Freeze `k/website` ([#61074](https://github.com/kubernetes/website/issues/61074)) · [More info](../../guide/release-week.md#the-day-before-r1)                         | @Caesarsage                            |
-| [ ]  | Create `release-1.37` (done) + Netlify site `k8s-v1-37` (Kat, Wed before the cut)                                                                                     | @Caesarsage + SIG Docs chair           |
+| [x]  | Create `release-1.37` + Netlify site ([v1-37.docs.kubernetes.io](https://v1-37.docs.kubernetes.io/) live)                                                                                     | @Caesarsage + SIG Docs chair           |
 | [x]  | Retarget the 1.37 sunset PR to `release-1.37` · [More info](#retarget-the-137-sunset-pr--chielochi-tue-15-dec)                       | @ChieloChi                             |
 | [x]  | Sync `main` → `dev-1.38` ([#61075](https://github.com/kubernetes/website/pull/61075)) and → `release-1.37` (merge commits); last `release-1.37` hash `fb6f79ec`                                   | @Caesarsage                            |
-| [ ]  | `lgtm` + `approved` on #57502 (sunset PRs and `schedule.yaml` done) · [More info](#chase-reviews--chielochi-mon-14--tue-15-dec) | @Caesarsage; @ChieloChi chases reviews |
+| [x]  | `lgtm` + `approved` on #57502 (sunset PRs and `schedule.yaml` done) · [More info](#chase-reviews--chielochi-mon-14--tue-15-dec) | @Caesarsage; @ChieloChi chases reviews |
 
 ## Wed 16 Dec — release day
 
 | Done | Task                                                                                                                                                     | Owner                                                     |
 | :--: | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| [ ]  | Merge #57502 (merge commit, keep `dev-1.38`, record the hash) · [More info](../../guide/release-week.md#release-day-r)                                   | @Caesarsage                                               |
-| [ ]  | Live-site click-through: nav, version dropdown, API reference, supported versions · [More info](#live-site-check--yashasvimisra2798--whtssub-wed-16-dec) | @yashasvimisra2798 + @whtssub check, @Caesarsage confirms |
+| [x]  | Merge #57502 (merge commit, keep `dev-1.38`): `8f62d01ed2062adeb219eef5b0ae0494cb0ab9e5` · [More info](../../guide/release-week.md#release-day-r)                                   | @Caesarsage                                               |
+| [x]  | Live-site click-through: nav, version dropdown, API reference, supported versions · [More info](#live-site-check--yashasvimisra2798--whtssub-wed-16-dec) | @yashasvimisra2798 + @whtssub check, @Caesarsage confirms |
 | [ ]  | Publish the release blog; send the link to the release team                                                                                              | @Caesarsage                                               |
-| [ ]  | Merge `schedule.yaml` and the four sunset PRs                                                                                                            | @Caesarsage                                               |
+| [x]  | Merge `schedule.yaml` and the four sunset PRs                                                                                                            | @Caesarsage                                               |
 | [ ]  | Unfreeze `k/website`; close the 1.38 milestone (never delete)                                                                                            | @Caesarsage                                               |
-| [ ]  | Snapshot tags + GitHub release (can slip to 17 Dec)                                                                                                      | @Caesarsage                                               |
+| [x]  | Snapshot tags + GitHub release ([snapshot-initial-v1.38](https://github.com/kubernetes/website/releases/tag/snapshot-initial-v1.38))                                                                                                      | @Caesarsage                                               |
 
 ## After the release
 

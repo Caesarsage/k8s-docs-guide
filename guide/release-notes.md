@@ -453,8 +453,9 @@ that matter here:
   you're only folding in rc.1's new notes rather than re-reading everything.
 - Edit `.md` and `.json` together, and keep any content fix in a map where a regeneration could still
   hit it.
-- **Merged by Mon 14 Dec (AoE)**, ≥24h before the cut. Past that, `k/k` ships a stale CHANGELOG and
-  it cannot be fixed after the fact.
+- **Merged by R−2 (AoE)**, ≥24h before the cut. Past that, `k/k` ships a stale CHANGELOG. `krel`
+  never regenerates the `vN.0` section, so the only fix is a hand-edited PR to
+  `CHANGELOG/CHANGELOG-N.md` in `kubernetes/kubernetes` that a Release Manager approves.
 
 ---
 

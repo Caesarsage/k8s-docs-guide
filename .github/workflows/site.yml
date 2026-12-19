@@ -12,6 +12,7 @@ on:
 permissions:
   contents: read
   issues: write
+  pull-requests: read # search only returns PRs to a token that can read them
   pages: write
   id-token: write
 

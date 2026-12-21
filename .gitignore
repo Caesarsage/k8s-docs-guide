@@ -7,6 +7,7 @@ __pycache__/
 /releases/*/*.html
 !/releases/*/index.html
 !/releases/*/slides.html
+!/releases/*/handover.html
 
 # Generated on every build from tasks.yaml and release.yaml.
 /assets/new-release.json

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs Lead handover, v1.38 to v1.39 · K8s Docs Guide</title>
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+  })();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  :root {
+    --ground: #ffffff;
+    --sunk: #f4f4f5;
+    --ink: #18181b;
+    --soft: #52525b;
+    --faint: #78787f;
+    --rule: #e0e0e4;
+    --accent: #2563c9;
+    --f: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --m: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  :root[data-theme="dark"] {
+    --ground: #0f0f11; --sunk: #1e1e23; --ink: #f2f2f4; --soft: #a6a6ae;
+    --faint: #86868f; --rule: #2c2c33; --accent: #7ea8f5;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--f);
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .18em;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  strong { color: var(--ink); font-weight: 600; }
+  code {
+    font-family: var(--m);
+    font-size: .86em;
+    background: var(--sunk);
+    padding: .08em .32em;
+    border-radius: 3px;
+  }
+
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 1rem 2.5rem;
+  }
+
+  .kicker {
+    font-family: var(--m);
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 .7rem;
+  }
+  .kicker a { color: inherit; }
+  h1 {
+    font-size: clamp(1.8rem, 3.3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -.028em;
+    margin: 0;
+  }
+  .sub {
+    font-size: clamp(.98rem, 1.35vw, 1.1rem);
+    color: var(--soft);
+    max-width: 78ch;
+    margin: .6rem 0 0;
+    line-height: 1.45;
+  }
+
+  .cols {
+    display: grid;
+    gap: 1.4rem 2.4rem;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    margin-top: 1.1rem;
+  }
+  h2 {
+    font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--faint); margin: 0 0 .75rem; padding-bottom: .45rem; border-bottom: 1px solid var(--rule);
+  }
+
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+  li {
+    font-size: .94rem;
+    line-height: 1.4;
+    color: var(--soft);
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: .56em;
+    width: .36rem; height: .36rem;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* first-two-weeks list: a day tag instead of a bullet */
+  .days li { padding-left: 4.1rem; }
+  .days li::before { content: none; }
+  .days .d {
+    position: absolute; left: 0; top: .12em;
+    font-family: var(--m); font-size: .72rem; font-weight: 700;
+    color: var(--accent); white-space: nowrap;
+  }
+
+  .band {
+    background: var(--sunk);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    padding: .8rem 1.1rem .9rem;
+    margin: 1rem 0 0;
+  }
+  .band h2 { border: 0; padding: 0; margin: 0 0 .6rem; color: var(--accent); }
+  .band .cells { display: grid; gap: .8rem 2rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  @media (min-width: 62rem) { .band .cells { grid-template-columns: 1.3fr 1.1fr 1.2fr 1fr; } }
+  .band p { margin: 0; font-size: .92rem; line-height: 1.4; color: var(--soft); }
+  .band .l {
+    display: block; margin-bottom: .2rem;
+    font-family: var(--m); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint);
+  }
+
+  .meta {
+    display: flex; flex-wrap: wrap; gap: .9rem 2.6rem;
+    margin-top: .9rem;
+    font-family: var(--m);
+  }
+  .meta div { display: flex; flex-direction: column; gap: .2rem; }
+  .meta .k { font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+  .meta .v { font-size: .88rem; font-weight: 700; letter-spacing: -.01em; }
+
+  @page { size: landscape; margin: 10mm; }
+  @media print {
+    :root { --ground: #fff; --sunk: #f3f3f4; --ink: #000; --soft: #222; --faint: #555; --accent: #1d4fa3; }
+    html { font-size: 12px; }
+    .slide { min-height: 0; padding: 0; max-width: none; }
+    .cols { grid-template-columns: repeat(3, 1fr); }
+    .band .cells { grid-template-columns: 1.3fr 1.1fr 1.2fr 1fr; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<main class="slide">
+  <p class="kicker"><a href="../../">K8s Docs Guide</a> · Handover · v1.38 → v1.39</p>
+  <h1>Anshuman, Docs for v1.39 is yours</h1>
+  <p class="sub">You know the shadow's side from four cycles. What's new as Lead: you set the plan, you assign the work, and you report the status. This is where to start and what you inherit.</p>
+
+  <div class="cols">
+    <section>
+      <h2>Your first two weeks</h2>
+      <ul class="days">
+        <li><span class="d">Day 0</span>Join the channels and groups. Introduce yourself to <strong>@aibarbetta</strong>, the Release Lead.</li>
+        <li><span class="d">Day 4</span>Check that the timeline lists the <strong>three docs deadlines</strong>. Confirm your shadows with the Release Lead.</li>
+        <li><span class="d">Day 7</span>Open the team and access PRs, and the integration PR (<code>dev-1.39</code> → <code>main</code>, on hold). Share the sign-up sheet.</li>
+        <li><span class="d">Day 14</span>Hold the shadow onboarding meeting.</li>
+        <li><span class="d">Weekly</span>Post the assignments, give the docs status at the Release Team and SIG Docs meetings, merge <code>main</code> into <code>dev-1.39</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What you inherit</h2>
+      <ul>
+        <li><strong><a href="../../guide/start-a-release.html">Start a release</a></strong>: one form, to fill in when the v1.39 date is announced. It opens a PR with <code>releases/v1.39/release.yaml</code>, and the plan and its tracking issue follow the merge.</li>
+        <li><strong><a href="plan-generated.html">The plan</a></strong>: 74 tasks from day 0 to after the release, each with an owner, a due date and a link to the Handbook or the Guide. Only you tick the <a href="https://github.com/Caesarsage/k8s-docs-guide/issues/1">tracking issue</a>.</li>
+        <li><strong><a href="../../">The Guide</a></strong>: release notes, reference docs and release week, step by step. Also the v1.38 <a href="index.html">onboarding page</a> and <a href="slides.html">deck</a>, to copy.</li>
+        <li>The <a href="https://github.com/kubernetes/sig-release/tree/master/release-team/role-handbooks/docs">Handbook</a> is the official process. Where the two disagree, the Handbook wins.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What v1.38 taught me</h2>
+      <ul>
+        <li><strong>Quote a date one week before</strong> every published deadline. The published date is the buffer.</li>
+        <li><strong>Ask "does this need docs?" before Enhancements Freeze</strong>, not after.</li>
+        <li><strong>Merge the final release notes by R−2 (AoE).</strong> After the cut, a fix is a hand-edited CHANGELOG PR that needs a Release Manager. v1.38 needed one.</li>
+        <li><strong>Rehearse the <a href="../../guide/reference-docs.html">reference docs</a></strong> ten days before Code Freeze. The Handbook has no section on them.</li>
+        <li><strong>Pick your successor by Code Freeze</strong> and tell them privately.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="band">
+    <h2>Choosing your shadows</h2>
+    <div class="cells">
+      <p><span class="l">How it starts</span>In the next couple of weeks <strong>@katcosgrove</strong> adds you to a group with the Release Lead and the other subteam leads, and shares the applicant sheet.</p>
+      <p><span class="l">How many</span>You can take <strong>4 to 6. Take 6.</strong> Not everyone stays active for a whole cycle, and the extra two are your buffer.</p>
+      <p><span class="l">The mix: half new</span>For people new to the release team, look at how they contribute to <code>kubernetes/website</code> and <strong>SIG Docs</strong>, then use your best judgement.</p>
+      <p><span class="l">The mix: half experienced</span>For people who have been on the release team before, ask <strong>@katcosgrove</strong> how those cycles went.</p>
+    </div>
+  </section>
+
+  <div class="meta">
+    <div><span class="k">Release Lead</span><span class="v">@aibarbetta</span></div>
+    <div><span class="k">v1.39 timeline</span><span class="v">Not published yet</span></div>
+    <div><span class="k">Still to come from me</span><span class="v">Handbook fixes · retro notes</span></div>
+  </div>
+</main>
+
+</body>
+</html>

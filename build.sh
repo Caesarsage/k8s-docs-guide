@@ -5,6 +5,7 @@
 #   guide/*.md                -> guide/*.html                (release-agnostic guide)
 #   releases/<v>/*.md         -> releases/<v>/*.html         (one folder per release)
 #   releases/<v>/index.html, slides.html are hand-written; their nav is refreshed from build/nav.html.
+#   releases/<v>/handover.html is hand-written and has no site nav.
 set -euo pipefail
 
 cd "$(dirname "$0")"

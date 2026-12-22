@@ -74,7 +74,6 @@ tasks:
   notes: |
     - `kubernetes/sig-release`: add the Docs team to `releases/release-{{release}}/release-team.md`.
     - `kubernetes/k8s.io`: add the team's emails to the `release-team` and `release-team-shadows` groups.
-    - `kubernetes/kubernetes`: add the Lead to `CHANGELOG/OWNERS`.
     - `kubernetes/website`: add the Lead to `sig-docs-en-owners` in `OWNERS_ALIASES`.
     - `kubernetes/org`: add the team to `website-milestone-maintainers` and `release-team`.
 
